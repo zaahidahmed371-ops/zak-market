@@ -31,6 +31,9 @@ ul{padding:0}
     <label>Product photo<input id="photo" type="file" accept="image/*"></label>
     <button>Add product</button>
   </form>
+  <h2>Orders</h2>
+  <ul id="orders"></ul>
+  <h2>Products</h2>
   <ul id="list"></ul>
   <button id="out">Log out</button>
 </div>
@@ -46,7 +49,7 @@ async function start(){
   if(session) admin=(await db.rpc("is_zak_admin")).data===true;
   $("login").hidden=admin;
   $("panel").hidden=!admin;
-  if(admin) load();
+  if(admin){load();loadOrders()}
   else if(session){await db.auth.signOut();say("That account is not an admin.")}
 }
 async function load(){
@@ -62,6 +65,27 @@ async function load(){
       say(error?error.message:"Product deleted."); load();
     };
     li.append(b); return li;
+  }));
+}
+async function loadOrders(){
+  const {data,error}=await db.from("market_orders").select("*").order("id",{ascending:false}).limit(50);
+  if(error) return say(error.message);
+  $("orders").replaceChildren(...data.map(o=>{
+    const li=document.createElement("li");
+    li.style.whiteSpace="pre-line";
+    li.textContent=`#${o.id} ${o.status}\n${new Date(o.created_at).toLocaleDateString("en-ZA")}\n${o.customer_name}\n${o.address}\n${o.items}\nTotal: R${o.total}`;
+    if(o.status!=="Delivered"){
+      const b=document.createElement("button");
+      b.textContent="Mark delivered";
+      b.onclick=async()=>{
+        if(b.textContent==="Mark delivered") return b.textContent="Tap again to confirm";
+        const {error}=await db.from("market_orders").update({status:"Delivered"}).eq("id",o.id);
+        if(error) return say(error.message);
+        loadOrders();
+      };
+      li.append(b);
+    }
+    return li;
   }));
 }
 $("login").onsubmit=async e=>{
