@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ZAK Market admin</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:480px;padding:16px;background:#f7f6f2;color:#1f2224;font-family:system-ui,sans-serif}
+input,select,button{font:inherit;width:100%;padding:13px;margin-top:8px;border:1px solid #d1d5db;border-radius:12px}
+button{background:#f5c928;border:0;font-weight:700}
+li{background:#fff;border-radius:12px;padding:12px;margin-top:8px;list-style:none}
+ul{padding:0}
+</style>
+</head>
+<body>
+<h1>ZAK Market admin</h1>
+<p id="note" role="status"></p>
+<form id="login">
+  <input name="email" type="email" placeholder="Admin email" required>
+  <input name="password" type="password" placeholder="Password" required>
+  <button>Log in</button>
+</form>
+<div id="panel" hidden>
+  <form id="add">
+    <input name="name" placeholder="Product name" required>
+    <input name="price" type="number" min="1" step="0.01" placeholder="Price in rand" required>
+    <select name="category"><option>Food</option><option>Fashion</option><option>Home</option><option>Beauty</option><option>Electronics</option></select>
+    <input name="seller_name" placeholder="Seller name" required>
+    <button>Add product</button>
+  </form>
+  <ul id="list"></ul>
+  <button id="out">Log out</button>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const db=supabase.createClient("https://ykgyqtrrdcczvqpoemyu.supabase.co","sb_publishable_Hu8M0uFAcDNPoCASgCTUnQ_meBrIeRP");
+const $=id=>document.getElementById(id);
+const say=t=>$("note").textContent=t;
+
+async function start(){
+  const {data:{session}}=await db.auth.getSession();
+  let admin=false;
+  if(session) admin=(await db.rpc("is_zak_admin")).data===true;
+  $("login").hidden=admin;
+  $("panel").hidden=!admin;
+  if(admin) load();
+  else if(session){await db.auth.signOut();say("That account is not an admin.")}
+}
+async function load(){
+  const {data,error}=await db.from("market_products").select("*").order("id",{ascending:false});
+  if(error) return say(error.message);
+  $("list").replaceChildren(...data.map(p=>{
+    const li=document.createElement("li"), b=document.createElement("button");
+    li.textContent=`${p.name}, R${p.price} (${p.seller_name})`;
+    b.textContent="Delete";
+    b.onclick=async()=>{
+      if(b.textContent==="Delete") return b.textContent="Tap again to delete";
+      const {error}=await db.from("market_products").delete().eq("id",p.id);
+      say(error?error.message:"Product deleted."); load();
+    };
+    li.append(b); return li;
+  }));
+}
+$("login").onsubmit=async e=>{
+  e.preventDefault();
+  const {error}=await db.auth.signInWithPassword(Object.fromEntries(new FormData(e.target)));
+  if(error) return say(error.message);
+  say(""); start();
+};
+$("add").onsubmit=async e=>{
+  e.preventDefault();
+  const {error}=await db.from("market_products").insert(Object.fromEntries(new FormData(e.target)));
+  if(error) return say(error.message);
+  say("Product added."); e.target.reset(); load();
+};
+$("out").onclick=async()=>{await db.auth.signOut();start()};
+start();
+</script>
+</body>
+</html>
