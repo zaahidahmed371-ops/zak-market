@@ -31,6 +31,8 @@ ul{padding:0}
     <label>Product photo<input id="photo" type="file" accept="image/*"></label>
     <button>Add product</button>
   </form>
+  <h2>Sellers</h2>
+  <ul id="sellers"></ul>
   <h2>Orders</h2>
   <ul id="orders"></ul>
   <h2>Products</h2>
@@ -49,7 +51,7 @@ async function start(){
   if(session) admin=(await db.rpc("is_zak_admin")).data===true;
   $("login").hidden=admin;
   $("panel").hidden=!admin;
-  if(admin){load();loadOrders()}
+  if(admin){load();loadOrders();loadSellers()}
   else if(session){await db.auth.signOut();say("That account is not an admin.")}
 }
 async function load(){
@@ -63,6 +65,22 @@ async function load(){
       if(b.textContent==="Delete") return b.textContent="Tap again to delete";
       const {error}=await db.from("market_products").delete().eq("id",p.id);
       say(error?error.message:"Product deleted."); load();
+    };
+    li.append(b); return li;
+  }));
+}
+async function loadSellers(){
+  const {data,error}=await db.from("market_sellers").select("*").order("approved");
+  if(error) return say(error.message);
+  $("sellers").replaceChildren(...data.map(x=>{
+    const li=document.createElement("li"), b=document.createElement("button");
+    li.style.whiteSpace="pre-line";
+    li.textContent=`${x.shop_name} (${x.approved?"Approved":"Waiting"})\n${x.phone}\n${x.pickup_address}`;
+    b.textContent=x.approved?"Block":"Approve";
+    b.onclick=async()=>{
+      const {error}=await db.from("market_sellers").update({approved:!x.approved}).eq("user_id",x.user_id);
+      if(error) return say(error.message);
+      loadSellers();
     };
     li.append(b); return li;
   }));
