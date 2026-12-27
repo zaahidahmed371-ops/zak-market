@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ZAK Market sellers</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:480px;padding:16px;background:#f7f6f2;color:#1f2224;font-family:system-ui,sans-serif}
+input,select,button{font:inherit;width:100%;padding:13px;margin-top:8px;border:1px solid #d1d5db;border-radius:12px}
+button{background:#f5c928;border:0;font-weight:700}
+li{background:#fff;border-radius:12px;padding:12px;margin-top:8px;list-style:none}
+ul{padding:0}
+</style>
+</head>
+<body>
+<h1>Sell on ZAK Market</h1>
+<p id="note" role="status"></p>
+<form id="login">
+  <input name="email" type="email" placeholder="Email" required>
+  <input name="password" type="password" placeholder="Password (6 characters or more)" minlength="6" required>
+  <button>Log in</button>
+  <button type="button" id="signup">Create account</button>
+</form>
+<form id="apply" hidden>
+  <input name="shop_name" placeholder="Shop name" required>
+  <input name="phone" type="tel" placeholder="WhatsApp number" required>
+  <input name="pickup_address" placeholder="Pickup address" required>
+  <button>Apply to sell</button>
+</form>
+<p id="wait" hidden>Your application is waiting for approval.</p>
+<div id="panel" hidden>
+  <form id="add">
+    <input name="name" placeholder="Product name" required>
+    <input name="price" type="number" min="1" step="0.01" placeholder="Price in rand" required>
+    <select name="category"><option>Food</option><option>Fashion</option><option>Home</option><option>Beauty</option><option>Electronics</option></select>
+    <label>Product photo<input id="photo" type="file" accept="image/*" required></label>
+    <button>Add product</button>
+  </form>
+  <ul id="list"></ul>
+</div>
+<button id="out" hidden>Log out</button>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const db=supabase.createClient("https://ykgyqtrrdcczvqpoemyu.supabase.co","sb_publishable_Hu8M0uFAcDNPoCASgCTUnQ_meBrIeRP");
+const $=id=>document.getElementById(id);
+const say=t=>$("note").textContent=t;
+
+let me, shop;
+async function start(){
+  const {data:{session}}=await db.auth.getSession();
+  me=session&&session.user;
+  shop=null;
+  if(me){
+    const {data,error}=await db.from("market_sellers").select("*").eq("user_id",me.id).maybeSingle();
+    if(error) return say(error.message);
+    shop=data;
+  }
+  $("login").hidden=!!me;
+  $("out").hidden=!me;
+  $("apply").hidden=!me||!!shop;
+  $("wait").hidden=!shop||shop.approved;
+  $("panel").hidden=!(shop&&shop.approved);
+  if(shop&&shop.approved) load();
+}
+async function load(){
+  const {data,error}=await db.from("market_products").select("*").eq("seller_id",me.id).order("id",{ascending:false});
+  if(error) return say(error.message);
+  $("list").replaceChildren(...data.map(p=>{
+    const li=document.createElement("li"), b=document.createElement("button");
+    li.textContent=`${p.name}, R${p.price}`;
+    b.textContent="Delete";
+    b.onclick=async()=>{
+      if(b.textContent==="Delete") return b.textContent="Tap again to delete";
+      const {error}=await db.from("market_products").delete().eq("id",p.id);
+      say(error?error.message:"Product deleted."); load();
+    };
+    li.append(b); return li;
+  }));
+}
+const values=f=>Object.fromEntries(new FormData(f));
+$("login").onsubmit=async e=>{
+  e.preventDefault();
+  const {error}=await db.auth.signInWithPassword(values(e.target));
+  if(error) return say(error.message);
+  say(""); start();
+};
+$("signup").onclick=async()=>{
+  if(!$("login").reportValidity()) return;
+  const {error}=await db.auth.signUp(values($("login")));
+  say(error?error.message:"Check your email and tap the link, then come back here and log in.");
+};
+$("apply").onsubmit=async e=>{
+  e.preventDefault();
+  const {error}=await db.from("market_sellers").insert({user_id:me.id,...values(e.target)});
+  if(error) return say(error.message);
+  say("Application sent."); start();
+};
+async function upload(file){
+  const img=await createImageBitmap(file), k=Math.min(1,800/Math.max(img.width,img.height));
+  const c=document.createElement("canvas");
+  c.width=img.width*k; c.height=img.height*k;
+  c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+  const blob=await new Promise(r=>c.toBlob(r,"image/jpeg",0.8));
+  const name=Date.now()+".jpg", box=db.storage.from("market-photos");
+  const {error}=await box.upload(name,blob,{contentType:"image/jpeg"});
+  if(error) throw error;
+  return box.getPublicUrl(name).data.publicUrl;
+}
+$("add").onsubmit=async e=>{
+  e.preventDefault();
+  const form=e.target, btn=form.querySelector("button");
+  const row={...values(form),seller_id:me.id,seller_name:shop.shop_name};
+  btn.disabled=true; say("Saving...");
+  try{
+    row.image_url=await upload($("photo").files[0]);
+    const {error}=await db.from("market_products").insert(row);
+    if(error) throw error;
+    say("Product added."); form.reset(); load();
+  }catch(err){say(err.message)}
+  btn.disabled=false;
+};
+$("out").onclick=async()=>{await db.auth.signOut();say("");start()};
+start();
+</script>
+</body>
+</html>
