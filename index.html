@@ -109,7 +109,7 @@ function openBag(){
 }
 $("bag").onclick=openBag;
 box.oninput=e=>{if(e.target.id==="who")who=e.target.value;if(e.target.id==="where")where=e.target.value};
-box.onclick=e=>{
+box.onclick=async e=>{
   const t=e.target;
   if(t.id==="close") box.close();
   if(t.dataset.r){bag.splice(+t.dataset.r,1);$("bag").textContent="Bag "+bag.length;openBag()}
@@ -117,6 +117,10 @@ box.onclick=e=>{
     if(!who.trim()||!where.trim()) return $("warn").textContent="Please add your name and address.";
     const total=bag.reduce((s,x)=>s+x.p,0);
     const msg="Hi ZAK, I'd like to order:\n"+bag.map(x=>`${x.n} (${x.s}) - R${x.p}`).join("\n")+`\nDelivery: R80 (up to 7 days)\nTotal: R${total+80}\nName: ${who}\nAddress: ${where}`;
+    t.disabled=true;
+    const {error}=await db.from("market_orders").insert({customer_name:who.trim().slice(0,100),address:where.trim().slice(0,300),items:bag.map(x=>`${x.n} (${x.s}) - R${x.p}`).join("\n").slice(0,2000),total:total+80});
+    t.disabled=false;
+    if(error) console.warn(error);
     location.href="https://wa.me/27768418018?text="+encodeURIComponent(msg);
   }
 };
