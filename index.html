@@ -49,6 +49,7 @@ small{display:block;color:#a8881c;font-weight:700;letter-spacing:.2em;margin-bot
 #cats button{padding:16px 22px}
 #cats button.on{background:#f5c928;border-color:#f5c928}
 article div{background:#f5f0dc}
+article img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
 </style>
 </head>
 <body>
@@ -90,7 +91,7 @@ let cat="All";
 function show(){
   const q=$("search").value.toLowerCase();
   $("cats").innerHTML=["All",...new Set(products.map(x=>x.c))].map(c=>`<button class="${c===cat?"on":""}" data-c="${c}">${c}</button>`).join("");
-  $("shop").innerHTML=products.map((x,k)=>(cat==="All"||x.c===cat)&&x.n.toLowerCase().includes(q)?`<article><div>${x.i}</div><strong>${esc(x.n)}</strong><span>${esc(x.s)}</span><span>R${x.p}</span><button data-k="${k}">Add to bag</button></article>`:"").join("")||"<p>No products found. Try another search.</p>";
+  $("shop").innerHTML=products.map((x,k)=>(cat==="All"||x.c===cat)&&x.n.toLowerCase().includes(q)?`<article><div>${x.u?`<img src="${esc(x.u)}" alt="${esc(x.n)}">`:x.i}</div><strong>${esc(x.n)}</strong><span>${esc(x.s)}</span><span>R${x.p}</span><button data-k="${k}">Add to bag</button></article>`:"").join("")||"<p>No products found. Try another search.</p>";
 }
 $("search").oninput=show;
 $("cats").onclick=e=>{if(e.target.dataset.c){cat=e.target.dataset.c;show()}};
@@ -105,7 +106,7 @@ show();
 const db=supabase.createClient("https://ykgyqtrrdcczvqpoemyu.supabase.co","sb_publishable_Hu8M0uFAcDNPoCASgCTUnQ_meBrIeRP");
 db.from("market_products").select("*").eq("active",true).order("id",{ascending:false}).then(({data,error})=>{
   if(error){$("shop").textContent="Products could not load. Please refresh.";return}
-  products=data.map(p=>({n:p.name,p:Number(p.price),c:p.category,i:icons[p.category]||"🛍️",s:p.seller_name}));
+  products=data.map(p=>({n:p.name,p:Number(p.price),c:p.category,i:icons[p.category]||"🛍️",s:p.seller_name,u:p.image_url}));
   show();
 });
 </script>
