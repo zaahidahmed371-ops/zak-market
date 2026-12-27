@@ -57,7 +57,7 @@ article img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radi
 <div class="hero">
   <small>THE MARKETPLACE</small>
   <h1>Find your next <span>local favourite.</span></h1>
-  <p>Shop Cape Town sellers. Delivered by ZAK Express.</p>
+  <p>Shop Cape Town sellers. Delivered by ZAK Express. R80 delivery, up to 7 days.</p>
   <input id="search" type="search" placeholder="What are you looking for?" aria-label="Search products">
 </div>
 <div class="art" aria-hidden="true">
@@ -99,7 +99,7 @@ $("shop").onclick=e=>{const k=e.target.dataset.k;if(k){bag.push(products[k]);$("
 $("bag").onclick=()=>{
   if(!bag.length)return;
   const total=bag.reduce((s,x)=>s+x.p,0);
-  const msg="Hi ZAK, I'd like to order:\n"+bag.map(x=>`${x.n} - R${x.p}`).join("\n")+`\nTotal before delivery: R${total}\nMy address: `;
+  const msg="Hi ZAK, I'd like to order:\n"+bag.map(x=>`${x.n} - R${x.p}`).join("\n")+`\nItems: R${total}\nDelivery: R80 (up to 7 days)\nTotal: R${total+80}\nMy address: `;
   location.href="https://wa.me/27768418018?text="+encodeURIComponent(msg);
 };
 show();
