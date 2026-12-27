@@ -80,19 +80,17 @@ article div{background:#f5f0dc}
   <p>List your products and we'll handle delivery.</p>
   <a class="btn" href="https://wa.me/27768418018?text=Hi%20ZAK%2C%20I%20want%20to%20sell%20on%20ZAK%20Market.">I want to sell</a>
 </section>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
-const products=[
- {n:"Sample cupcakes (6)",i:"🧁",p:90,c:"Food"},
- {n:"Sample T-shirt",i:"👕",p:150,c:"Fashion"},
- {n:"Sample candle",i:"🕯️",p:80,c:"Home"},
- {n:"Sample body butter",i:"🧴",p:120,c:"Beauty"}
-];
+let products=[];
+const icons={Food:"🧁",Fashion:"👕",Home:"🏠",Beauty:"🧴",Electronics:"🎧"};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const $=id=>document.getElementById(id), bag=[];
 let cat="All";
 function show(){
   const q=$("search").value.toLowerCase();
   $("cats").innerHTML=["All",...new Set(products.map(x=>x.c))].map(c=>`<button class="${c===cat?"on":""}" data-c="${c}">${c}</button>`).join("");
-  $("shop").innerHTML=products.map((x,k)=>(cat==="All"||x.c===cat)&&x.n.toLowerCase().includes(q)?`<article><div>${x.i}</div><strong>${x.n}</strong><span>R${x.p}</span><button data-k="${k}">Add to bag</button></article>`:"").join("")||"<p>No products found. Try another search.</p>";
+  $("shop").innerHTML=products.map((x,k)=>(cat==="All"||x.c===cat)&&x.n.toLowerCase().includes(q)?`<article><div>${x.i}</div><strong>${esc(x.n)}</strong><span>${esc(x.s)}</span><span>R${x.p}</span><button data-k="${k}">Add to bag</button></article>`:"").join("")||"<p>No products found. Try another search.</p>";
 }
 $("search").oninput=show;
 $("cats").onclick=e=>{if(e.target.dataset.c){cat=e.target.dataset.c;show()}};
@@ -104,6 +102,12 @@ $("bag").onclick=()=>{
   location.href="https://wa.me/27768418018?text="+encodeURIComponent(msg);
 };
 show();
+const db=supabase.createClient("https://ykgyqtrrdcczvqpoemyu.supabase.co","sb_publishable_Hu8M0uFAcDNPoCASgCTUnQ_meBrIeRP");
+db.from("market_products").select("*").eq("active",true).order("id",{ascending:false}).then(({data,error})=>{
+  if(error){$("shop").textContent="Products could not load. Please refresh.";return}
+  products=data.map(p=>({n:p.name,p:Number(p.price),c:p.category,i:icons[p.category]||"🛍️",s:p.seller_name}));
+  show();
+});
 </script>
 </body>
 </html>
