@@ -209,6 +209,7 @@ function showOrders(){
     const li=document.createElement("li");
     li.style.whiteSpace="pre-line";
     li.textContent=`#${o.id} ${o.status}\n${new Date(o.created_at).toLocaleDateString("en-ZA")}\n${o.customer_name}\n${o.address}\n${o.items}\nTotal: R${o.total}`;
+  li.className=o.status; 
     const next={New:["Confirm order","Confirmed"],Confirmed:["Mark delivered","Delivered"]}[o.status];
     if(next){
       const b=document.createElement("button");
