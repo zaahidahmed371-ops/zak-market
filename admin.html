@@ -224,6 +224,11 @@ function showOrders(){
     return li;
   }));
 }
+function match(li){
+  li.hidden=!(li.dataset.s.includes($("pfind").value.toLowerCase())&&(!$("pcat").value||li.dataset.c===$("pcat").value));
+}
+$("pfind").oninput=$("pcat").onchange=()=>[...$("list").children].forEach(match);
+  
 $("refresh").onclick=()=>{loadOrders();loadSellers();load()};
   $("find").oninput=$("filter").onchange=$("day").onchange=showOrders;
 $("login").onsubmit=async e=>{
