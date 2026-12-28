@@ -201,8 +201,7 @@ function showOrders(){
     big.textContent=v; d.append(big,t); return d;
   }));
   const q=$("find").value.toLowerCase(), f=$("filter").value;
-  $("orders").replaceChildren(...orders.filter(o=>(!f||o.status===f)&&`#${o.id} ${o.customer_name} ${o.address}`.toLowerCase().includes(q)).map(o=>{
-   (!$("day").value||new Date(o.created_at).toLocaleDateString("en-CA")===$("day").value)&&
+    $("orders").replaceChildren(...orders.filter(o=>(!f||o.status===f)&&(!$("day").value||new Date(o.created_at).toLocaleDateString("en-CA")===$("day").value)&&`#${o.id} ${o.customer_name} ${o.address}`.toLowerCase().includes(q)).map(o=>{
     const li=document.createElement("li");
     li.style.whiteSpace="pre-line";
     li.textContent=`#${o.id} ${o.status}\n${new Date(o.created_at).toLocaleDateString("en-ZA")}\n${o.customer_name}\n${o.address}\n${o.items}\nTotal: R${o.total}`;
