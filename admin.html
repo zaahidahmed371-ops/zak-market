@@ -146,7 +146,7 @@ async function load(){
     const img=document.createElement("img"), info=document.createElement("div"), name=document.createElement("strong"), price=document.createElement("b"), who=document.createElement("small");
 li.className="prod"; img.alt="";
 if(p.image_url) img.src=p.image_url;
-name.textContent=p.name; price.textContent="R"+p.price; who.textContent=p.seller_name;
+name.textContent=p.name; price.textContent="R"+p.price; who.textContent=p.seller_name+" · Stock: "+p.stock;
 info.append(name,price,who); li.append(img,info);
     b.textContent="Delete";
     b.onclick=async()=>{
