@@ -41,6 +41,7 @@ dialog input{border-radius:10px}
 <section><h2>Featured categories</h2><div id="cats"></div></section>
 <section><h2>Shop now</h2><div id="shop">Loading…</div></section>
 <section style="text-align:center"><p>Sell your products, delivered by ZAK Express.</p><a class="blue" href="seller.html" style="display:inline-block;text-decoration:none">Start selling</a></section>
+<p style="text-align:center"><a href="terms.html" style="color:#f5c928">Terms, returns and privacy</a></p>
 <nav>
   <button id="home"><i>⌂</i>Home</button>
   <button id="tocats"><i>☰</i>Categories</button>
@@ -75,7 +76,7 @@ function openBag(){
   (how==="deliver"?`<p>Delivery: R 80</p>`:how==="collect"?`<p>Collect from: ${[...new Set(bag.map(x=>esc(x.seller_name)))].join(", ")}. We'll send the address on WhatsApp.</p>`:"")+
   `<p><strong>Total: R ${total()}</strong></p><input id="who" placeholder="Your name" value="${esc(who)}">`+
   (how==="deliver"?`<input id="where" placeholder="Delivery address" value="${esc(where)}">`:"")+
-  `<p id="warn" role="alert"></p><button class="green" data-a="send">Order on WhatsApp</button>`:"<p>Your cart is empty.</p>"));
+  `<p id="warn" role="alert"></p><p>By ordering you accept our <a href="terms.html" style="color:#f5c928">terms and returns policy</a>.</p><button class="green" data-a="send">Order on WhatsApp</button>`:"<p>Your cart is empty.</p>"));
 }
 function send(){
   if(!how) return $("warn").textContent="Please choose collect or deliver.";
