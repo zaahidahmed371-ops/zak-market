@@ -31,6 +31,20 @@ ul:empty::after{content:"Nothing here yet.";color:#6b7280;font-size:.9rem}
 .title{font-size:2.4rem;font-weight:800;letter-spacing:-.03em;margin:4px 0}
 .count{background:#fff;border:1px solid #e3e1da;border-radius:14px;padding:16px;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:#6b7280}
 .count b{display:block;font-size:2.2rem;color:#1f2224}
+/* dark app style */
+:root{color-scheme:dark}
+body{background:#121212;color:#eee}
+h1{background:#212121;color:#eee;border-bottom:1px solid #333}
+h2,h3,label,ul:empty::after{color:#aaa}
+form,li,#stats div,.grid button,.count,.partner,nav{background:#212121;border-color:#333;color:#eee}
+input,select{background:#141414;color:#eee;border-color:#333}
+button{background:#1e8544;color:#fff;border-radius:99px}
+li button,#refresh,#out{background:#2e2e2e;border-color:#444;color:#eee}
+nav button{background:none}
+nav button.on{background:#2e2e2e;color:#0b8df0}
+.eyebrow,.partner .eyebrow{color:#0b8df0}
+.grid b,.count b,#stats b{color:#fff}
+#note:not(:empty){background:#2e2e2e;border-color:#0b8df0}
 </style>
 </head>
 <body>
@@ -46,6 +60,7 @@ ul:empty::after{content:"Nothing here yet.";color:#6b7280;font-size:.9rem}
   <input name="shop_name" placeholder="Shop name" required>
   <input name="phone" type="tel" placeholder="WhatsApp number" required>
   <input name="pickup_address" placeholder="Pickup address" required>
+  <label><input type="checkbox" required style="width:auto"> I agree that ZAK Market keeps a 5% commission on each item I sell. For example, on a R200 sale I receive R190.</label>
   <button>Apply to sell</button>
 </form>
 <p id="wait" hidden>Your application is waiting for approval.</p>
