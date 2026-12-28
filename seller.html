@@ -41,10 +41,11 @@ input,select{background:#141414;color:#eee;border-color:#333}
 button{background:#1e8544;color:#fff;border-radius:99px}
 li button,#refresh,#out{background:#2e2e2e;border-color:#444;color:#eee}
 nav button{background:none}
-nav button.on{background:#2e2e2e;color:#0b8df0}
-.eyebrow,.partner .eyebrow{color:#0b8df0}
+nav button.on{background:#2e2e2e;color:#f5c928}
+.eyebrow,.partner .eyebrow{color:#f5c928}
 .grid b,.count b,#stats b{color:#fff}
-#note:not(:empty){background:#2e2e2e;border-color:#0b8df0}
+#note:not(:empty){background:#2e2e2e;border-color:#f5c928}
+textarea{width:100%;font:inherit;padding:13px;margin-top:8px;border:1px solid #333;border-radius:12px;background:#141414;color:#eee}
 </style>
 </head>
 <body>
@@ -74,6 +75,7 @@ nav button.on{background:#2e2e2e;color:#0b8df0}
     <input name="name" placeholder="Product name" required>
     <input name="price" type="number" min="1" step="0.01" placeholder="Price in rand" required>
     <select name="category"><option>Food</option><option>Fashion</option><option>Home</option><option>Beauty</option><option>Electronics</option></select>
+    <textarea name="description" maxlength="1000" rows="4" placeholder="Description: size, colour, what is included"></textarea>
     <label>Product photo<input id="photo" type="file" accept="image/*" required></label>
     <button>Add product</button>
   </form>
