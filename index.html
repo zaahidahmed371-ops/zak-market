@@ -72,7 +72,7 @@ function openBag(){
   const opt=(v,t)=>`<p><label><input type="radio" name="how" value="${v}" ${how===v?"checked":""} style="width:auto;margin:0 8px 0 0">${t}</label></p>`;
   open_(`<h2>Your cart</h2>`+(bag.length?bag.map((x,k)=>`<p>${esc(x.name)}, R ${x.price} <button data-r="${k}" style="color:#0b8df0">Remove</button></p>`).join("")+
   `<h2>Collect or deliver?</h2>`+opt("collect","Collect (free)")+opt("deliver","Deliver (R 80, up to 7 days)")+
-  (how==="deliver"?`<p>Delivery: R 80</p>`:how==="collect"?`<p>We'll confirm the collection point on WhatsApp.</p>`:"")+
+  (how==="deliver"?`<p>Delivery: R 80</p>`:how==="collect"?`<p>Collect from: ${[...new Set(bag.map(x=>esc(x.seller_name)))].join(", ")}. We'll send the address on WhatsApp.</p>`:"")+
   `<p><strong>Total: R ${total()}</strong></p><input id="who" placeholder="Your name" value="${esc(who)}">`+
   (how==="deliver"?`<input id="where" placeholder="Delivery address" value="${esc(where)}">`:"")+
   `<p id="warn" role="alert"></p><button class="green" data-a="send">Order on WhatsApp</button>`:"<p>Your cart is empty.</p>"));
@@ -82,7 +82,7 @@ function send(){
   if(!who.trim()||(how==="deliver"&&!where.trim())) return $("warn").textContent="Please fill in your details.";
   const items=bag.map(x=>`${x.name} (${x.seller_name}) - R${x.price}`).join("\n");
   const place=how==="deliver"?where.trim():"COLLECT";
-  const line=how==="deliver"?"Delivery: R80 (up to 7 days)":"I will collect";
+  const line=how==="deliver"?"Delivery: R80 (up to 7 days)":"I will collect from each shop. Please send me the address.";
   fetch(URL_+"/rest/v1/market_orders",{method:"POST",keepalive:true,headers:{apikey:KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({customer_name:who.trim().slice(0,100),address:place.slice(0,300),items:items.slice(0,2000),total:total()})}).catch(()=>{});
   location.href="https://wa.me/27768418018?text="+encodeURIComponent(`Hi ZAK, I'd like to order:\n${items}\n${line}\nTotal: R${total()}\nName: ${who}`+(how==="deliver"?`\nAddress: ${place}`:""));
 }
