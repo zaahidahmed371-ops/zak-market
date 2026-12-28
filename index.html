@@ -4,132 +4,106 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZAK Market</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Bricolage+Grotesque:wght@800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f7f6f2;color:#1e1b4b;font-family:'DM Sans',system-ui,sans-serif}
-header{position:sticky;top:0;z-index:2;background:#fff;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;font-size:1.4rem;font-weight:800}
-header b{background:#f97316;border-radius:8px;padding:2px 8px}
-button,.btn{font:inherit;font-weight:700;border:0;border-radius:99px;padding:11px 18px;background:#f97316;color:#1e1b4b;text-decoration:none;cursor:pointer}
-.hero{background:#1e1b4b;color:#fff;padding:48px 20px}
-h1{font-size:3rem;line-height:1;letter-spacing:-.03em;margin:0 0 14px}
-h1 span{color:#f97316}
-input{width:100%;font:inherit;padding:18px;border:0;border-radius:14px;margin-top:14px}
-section{padding:28px 16px}
-h2{font-size:2rem;margin:0 0 4px;letter-spacing:-.02em}
-.panel{margin:16px;padding:6px 16px;background:#fff;border-radius:22px;box-shadow:0 4px 16px #0000000d}
-.panel p{display:flex;gap:14px;align-items:center}
-.panel i{font-style:normal;font-size:1.7rem;background:#ede9fe;border-radius:14px;padding:8px 12px}
-#cats{display:flex;gap:10px;overflow-x:auto;padding:14px 0}
-#cats button{background:#fff;border:1px solid #ddd;white-space:nowrap}
-#cats button.on{background:#f97316;border-color:#f97316}
-#shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-article{background:#fff;border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:6px}
-article div{font-size:3.5rem;text-align:center;background:#ede9fe;border-radius:14px;padding:18px}
-article button{margin-top:auto}
-body{background:#f7f6f2;color:#1f2224}
-header{font-size:1.8rem;letter-spacing:-.04em}
-header b{background:#f5c928;color:#1f2224;padding:4px 12px}
-button,.btn{background:#f5c928;color:#1f2224}
-.hero{background:#23282b;padding:64px 24px}
-h1,h2,header{font-family:'Bricolage Grotesque',sans-serif;font-weight:800}
-h1{font-size:clamp(3.2rem,15vw,5rem);line-height:.95;letter-spacing:-.04em}
-h1 span{color:#f5c928;display:block}
-h2{font-size:2.3rem}
-small{display:block;color:#a8881c;font-weight:700;letter-spacing:.2em;margin-bottom:10px}
-.art{position:relative;height:330px;margin:16px;border-radius:28px;overflow:hidden;background:radial-gradient(circle,#ffe57a 0 55%,#f5c928 56%)}
-.card{position:absolute;background:#fff;border-radius:22px;text-align:center;font-size:4.5rem;box-shadow:0 14px 28px #0002;padding:26px 8px;width:44%}
-.card span{display:block;font-size:.75rem;letter-spacing:.15em;color:#666;font-weight:700}
-.c1{left:6%;top:30px;transform:rotate(-8deg)}
-.c2{right:8%;top:80px;transform:rotate(7deg)}
-.c3{left:36%;top:170px;width:36%;font-size:3.2rem;padding:14px 4px;transform:rotate(-4deg)}
-.badge{position:absolute;right:14px;top:14px;width:104px;height:104px;border-radius:50%;background:#23282b;color:#f5c928;display:grid;place-content:center;text-align:center;font-weight:800;transform:rotate(10deg);z-index:1}
-.panel{border:1px solid #e3e1da}
-.panel i{font-style:normal;font-size:1.8rem;background:#f5f0dc;border-radius:14px;padding:8px 12px}
-#cats button{padding:16px 22px}
-#cats button.on{background:#f5c928;border-color:#f5c928}
-article div{background:#f5f0dc}
-article img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
+body{margin:0;padding-bottom:80px;background:#121212;color:#eee;font-family:system-ui,sans-serif}
+header{position:sticky;top:0;background:#212121;padding:12px 16px;z-index:2}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:1.7rem;font-weight:800;letter-spacing:-.04em}
+button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
+input{width:100%;font:inherit;border:0;border-radius:99px;padding:14px 20px;margin-top:10px;background:#141414;color:#eee}
+section{background:#212121;padding:16px;margin-bottom:8px}
+h2{font-size:1.2rem;margin:0 0 12px}
+#cats{display:flex;gap:16px;overflow-x:auto}
+#cats button{min-width:76px;padding:0;font-size:.85rem}
+#cats b{display:grid;place-content:center;width:72px;height:72px;margin:0 auto 6px;border-radius:50%;font-size:2rem}
+#cats .on{color:#0b8df0}
+#shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.item{background:#2e2e2e;border-radius:8px;overflow:hidden;text-align:left;padding:0;display:block}
+.pic{display:grid;place-content:center;aspect-ratio:1;background:#fff;font-size:3.5rem;color:#222}
+.pic img{width:100%;aspect-ratio:1;object-fit:contain}
+.item span{display:block;padding:4px 10px}
+.blue{background:#0b8df0;color:#000;border-radius:99px;padding:13px 24px;font-weight:700}
+.green{background:#1e8544;color:#fff;border-radius:99px;padding:15px;width:100%;font-weight:700}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#212121;border-top:1px solid #333;padding:8px 0;z-index:2}
+nav button,nav a{flex:1;text-align:center;font-size:.8rem;color:#eee;text-decoration:none}
+nav i{display:block;font-style:normal;font-size:1.4rem;line-height:1.3}
+dialog{width:100%;max-width:480px;max-height:92vh;border:0;border-radius:18px;background:#212121;color:#eee;padding:16px}
+dialog::backdrop{background:#000b}
+dialog input{border-radius:10px}
 </style>
 </head>
 <body>
-<header><span>ZAK <b>MARKET</b></span><button id="bag">Bag 0</button></header>
-<div class="hero">
-  <small>THE MARKETPLACE</small>
-  <h1>Find your next <span>local favourite.</span></h1>
-  <p>Shop Cape Town sellers. Delivered by ZAK Express. R80 delivery, up to 7 days.</p>
-  <input id="search" type="search" placeholder="What are you looking for?" aria-label="Search products">
-</div>
-<div class="art" aria-hidden="true">
-  <div class="card c1">🎧<span>TECH FINDS</span></div>
-  <div class="card c2">👟<span>FRESH STYLE</span></div>
-  <div class="card c3">🏠<span>HOME PICKS</span></div>
-  <div class="badge">SHOP<br>LOCAL</div>
-</div>
-<div class="panel">
-  <p><i>🛍️</i><span><strong>Local sellers</strong><br>Discover something new</span></p>
-  <p><i>🚚</i><span><strong>One delivery partner</strong><br>Delivered by ZAK Express</span></p>
-  <p><i>💬</i><span><strong>Easy ordering</strong><br>Send your order on WhatsApp</span></p>
-</div>
-<section>
-  <small>SHOP THE MARKET</small><h2>Shop by category</h2>
-  <div id="cats"></div>
-  <div id="shop"></div>
-</section>
-<section>
-  <h2>Sell on ZAK Market</h2>
-  <p>List your products and we'll handle delivery.</p>
-  <a class="btn" href="https://wa.me/27768418018?text=Hi%20ZAK%2C%20I%20want%20to%20sell%20on%20ZAK%20Market.">I want to sell</a>
-</section>
+<header>
+  <div class="top"><span>zak<span style="color:#0b8df0">market</span></span><button id="bag">🛒 <small id="num">0</small></button></div>
+  <input id="search" type="search" placeholder="Search products, sellers…" aria-label="Search">
+</header>
+<section>📍 Cape Town</section>
+<section><h2>Featured categories</h2><div id="cats"></div></section>
+<section><h2>Shop now</h2><div id="shop">Loading…</div></section>
+<section style="text-align:center"><p>Sell your products, delivered by ZAK Express.</p><a class="blue" href="seller.html" style="display:inline-block;text-decoration:none">Start selling</a></section>
+<nav>
+  <button id="home"><i>⌂</i>Home</button>
+  <button id="tocats"><i>☰</i>Categories</button>
+  <button id="cart"><i>🛒</i>Cart</button>
+  <a href="seller.html"><i>👤</i>Sell</a>
+</nav>
+<dialog id="box"></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
-let products=[];
-const icons={Food:"🧁",Fashion:"👕",Home:"🏠",Beauty:"🧴",Electronics:"🎧"};
+const URL_="https://ykgyqtrrdcczvqpoemyu.supabase.co", KEY="sb_publishable_Hu8M0uFAcDNPoCASgCTUnQ_meBrIeRP";
+const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
-const $=id=>document.getElementById(id), bag=[];
-let cat="All";
+const look={All:["🛍️","#0b8df0"],Food:["🧁","#f4585a"],Fashion:["👕","#f7a531"],Home:["🏠","#2a9d5c"],Beauty:["🧴","#c65bd1"],Electronics:["🎧","#333"]};
+let products=[], cat="All", who="", where="", how="";
+const bag=[], box=$("box");
+const pic=x=>`<span class="pic">${x.image_url?`<img src="${esc(x.image_url)}" alt="${esc(x.name)}">`:"🛍️"}</span>`;
 function show(){
   const q=$("search").value.toLowerCase();
-  $("cats").innerHTML=["All",...new Set(products.map(x=>x.c))].map(c=>`<button class="${c===cat?"on":""}" data-c="${c}">${c}</button>`).join("");
-  $("shop").innerHTML=products.map((x,k)=>(cat==="All"||x.c===cat)&&x.n.toLowerCase().includes(q)?`<article><div>${x.u?`<img src="${esc(x.u)}" alt="${esc(x.n)}">`:x.i}</div><strong>${esc(x.n)}</strong><span>${esc(x.s)}</span><span>R${x.p}</span><button data-k="${k}">Add to bag</button></article>`:"").join("")||"<p>No products found. Try another search.</p>";
+  $("cats").innerHTML=["All",...new Set(products.map(x=>x.category))].map(c=>{const l=look[c]||look.All;return `<button class="${c===cat?"on":""}" data-c="${esc(c)}"><b style="background:${l[1]}">${l[0]}</b>${esc(c)}</button>`}).join("");
+  $("shop").innerHTML=products.filter(x=>(cat==="All"||x.category===cat)&&(x.name+" "+x.seller_name).toLowerCase().includes(q)).map(x=>`<button class="item" data-id="${x.id}">${pic(x)}<span>${esc(x.name)}</span><span><strong>R ${x.price}</strong></span></button>`).join("")||"<p>No products found.</p>";
 }
-$("search").oninput=show;
-$("cats").onclick=e=>{if(e.target.dataset.c){cat=e.target.dataset.c;show()}};
-$("shop").onclick=e=>{const k=e.target.dataset.k;if(k){bag.push(products[k]);$("bag").textContent="Bag "+bag.length}};
-const box=document.createElement("dialog");
-box.style.cssText="width:92%;max-width:420px;border:0;border-radius:18px;padding:18px";
-document.body.append(box);
-let who="", where="";
+function open_(html){box.innerHTML=`<button data-a="close">← Back</button>`+html;if(!box.open)box.showModal()}
+function view(x){
+  open_(`${pic(x)}<h2>${esc(x.name)}</h2><p style="color:#0b8df0">${esc(x.seller_name)}</p><p><strong style="font-size:1.4rem">R ${x.price}</strong></p><div style="position:sticky;bottom:-16px;background:#212121;border-top:1px solid #333;padding:12px 0 16px"><p>Price: <strong style="font-size:1.6rem">R ${x.price}</strong></p><button class="green" data-add="${x.id}">Add to Cart</button></div>`);
+}
+const fee=()=>how==="deliver"?80:0;
+const total=()=>bag.reduce((s,x)=>s+Number(x.price),0)+fee();
 function openBag(){
-  const total=bag.reduce((s,x)=>s+x.p,0);
-  box.innerHTML=`<h2>Your bag</h2>`+(bag.length?bag.map((x,k)=>`<p>${esc(x.n)}, R${x.p} <button data-r="${k}">Remove</button></p>`).join("")+
-    `<p>Delivery: R80 (up to 7 days)<br><strong>Total: R${total+80}</strong></p><input id="who" placeholder="Your name" style="border:1px solid #ccc"><input id="where" placeholder="Delivery address" style="border:1px solid #ccc"><p id="warn" role="alert"></p><button id="send">Order on WhatsApp</button> `:`<p>Your bag is empty.</p>`)+`<button id="close">Close</button>`;
-  if(bag.length){$("who").value=who;$("where").value=where}
-  if(!box.open) box.showModal();
+  const opt=(v,t)=>`<p><label><input type="radio" name="how" value="${v}" ${how===v?"checked":""} style="width:auto;margin:0 8px 0 0">${t}</label></p>`;
+  open_(`<h2>Your cart</h2>`+(bag.length?bag.map((x,k)=>`<p>${esc(x.name)}, R ${x.price} <button data-r="${k}" style="color:#0b8df0">Remove</button></p>`).join("")+
+  `<h2>Collect or deliver?</h2>`+opt("collect","Collect (free)")+opt("deliver","Deliver (R 80, up to 7 days)")+
+  (how==="deliver"?`<p>Delivery: R 80</p>`:how==="collect"?`<p>We'll confirm the collection point on WhatsApp.</p>`:"")+
+  `<p><strong>Total: R ${total()}</strong></p><input id="who" placeholder="Your name" value="${esc(who)}">`+
+  (how==="deliver"?`<input id="where" placeholder="Delivery address" value="${esc(where)}">`:"")+
+  `<p id="warn" role="alert"></p><button class="green" data-a="send">Order on WhatsApp</button>`:"<p>Your cart is empty.</p>"));
 }
-$("bag").onclick=openBag;
+function send(){
+  if(!how) return $("warn").textContent="Please choose collect or deliver.";
+  if(!who.trim()||(how==="deliver"&&!where.trim())) return $("warn").textContent="Please fill in your details.";
+  const items=bag.map(x=>`${x.name} (${x.seller_name}) - R${x.price}`).join("\n");
+  const place=how==="deliver"?where.trim():"COLLECT";
+  const line=how==="deliver"?"Delivery: R80 (up to 7 days)":"I will collect";
+  fetch(URL_+"/rest/v1/market_orders",{method:"POST",keepalive:true,headers:{apikey:KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({customer_name:who.trim().slice(0,100),address:place.slice(0,300),items:items.slice(0,2000),total:total()})}).catch(()=>{});
+  location.href="https://wa.me/27768418018?text="+encodeURIComponent(`Hi ZAK, I'd like to order:\n${items}\n${line}\nTotal: R${total()}\nName: ${who}`+(how==="deliver"?`\nAddress: ${place}`:""));
+}
+box.onchange=e=>{if(e.target.name==="how"){how=e.target.value;openBag()}};
 box.oninput=e=>{if(e.target.id==="who")who=e.target.value;if(e.target.id==="where")where=e.target.value};
-box.onclick=async e=>{
-  const t=e.target;
-  if(t.id==="close") box.close();
-  if(t.dataset.r){bag.splice(+t.dataset.r,1);$("bag").textContent="Bag "+bag.length;openBag()}
-  if(t.id==="send"){
-    if(!who.trim()||!where.trim()) return $("warn").textContent="Please add your name and address.";
-    const total=bag.reduce((s,x)=>s+x.p,0);
-    const msg="Hi ZAK, I'd like to order:\n"+bag.map(x=>`${x.n} (${x.s}) - R${x.p}`).join("\n")+`\nDelivery: R80 (up to 7 days)\nTotal: R${total+80}\nName: ${who}\nAddress: ${where}`;
-    t.disabled=true;
-    const {error}=await db.from("market_orders").insert({customer_name:who.trim().slice(0,100),address:where.trim().slice(0,300),items:bag.map(x=>`${x.n} (${x.s}) - R${x.p}`).join("\n").slice(0,2000),total:total+80});
-    t.disabled=false;
-    if(error) console.warn(error);
-    location.href="https://wa.me/27768418018?text="+encodeURIComponent(msg);
-  }
+box.onclick=e=>{
+  const d=e.target.dataset;
+  if(d.a==="close") box.close();
+  if(d.a==="send") send();
+  if(d.add){bag.push(products.find(x=>x.id==d.add));$("num").textContent=bag.length;openBag()}
+  if(d.r){bag.splice(+d.r,1);$("num").textContent=bag.length;openBag()}
 };
-show();
-const db=supabase.createClient("https://ykgyqtrrdcczvqpoemyu.supabase.co","sb_publishable_Hu8M0uFAcDNPoCASgCTUnQ_meBrIeRP");
-db.from("market_products").select("*").eq("active",true).order("id",{ascending:false}).then(({data,error})=>{
-  if(error){$("shop").textContent="Products could not load. Please refresh.";return}
-  products=data.map(p=>({n:p.name,p:Number(p.price),c:p.category,i:icons[p.category]||"🛍️",s:p.seller_name,u:p.image_url}));
-  show();
+$("shop").onclick=e=>{const b=e.target.closest("[data-id]");if(b)view(products.find(x=>x.id==b.dataset.id))};
+$("cats").onclick=e=>{const b=e.target.closest("[data-c]");if(b){cat=b.dataset.c;show()}};
+$("search").oninput=show;
+$("bag").onclick=$("cart").onclick=openBag;
+$("home").onclick=()=>{cat="All";$("search").value="";show();scrollTo(0,0)};
+$("tocats").onclick=()=>$("cats").scrollIntoView({block:"center"});
+supabase.createClient(URL_,KEY).from("market_products").select("*").eq("active",true).order("id",{ascending:false}).then(({data,error})=>{
+  if(error) return $("shop").textContent="Products could not load. Please refresh.";
+  products=data; show();
 });
 </script>
 </body>
