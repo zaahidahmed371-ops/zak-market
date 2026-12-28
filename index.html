@@ -16,13 +16,13 @@ h2{font-size:1.2rem;margin:0 0 12px}
 #cats{display:flex;gap:16px;overflow-x:auto}
 #cats button{min-width:76px;padding:0;font-size:.85rem}
 #cats b{display:grid;place-content:center;width:72px;height:72px;margin:0 auto 6px;border-radius:50%;font-size:2rem}
-#cats .on{color:#0b8df0}
+#cats .on{color:#f5c928}
 #shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .item{background:#2e2e2e;border-radius:8px;overflow:hidden;text-align:left;padding:0;display:block}
 .pic{display:grid;place-content:center;aspect-ratio:1;background:#fff;font-size:3.5rem;color:#222}
 .pic img{width:100%;aspect-ratio:1;object-fit:contain}
 .item span{display:block;padding:4px 10px}
-.blue{background:#0b8df0;color:#000;border-radius:99px;padding:13px 24px;font-weight:700}
+.blue{background:#f5c928;color:#000;border-radius:99px;padding:13px 24px;font-weight:700}
 .green{background:#1e8544;color:#fff;border-radius:99px;padding:15px;width:100%;font-weight:700}
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#212121;border-top:1px solid #333;padding:8px 0;z-index:2}
 nav button,nav a{flex:1;text-align:center;font-size:.8rem;color:#eee;text-decoration:none}
@@ -34,7 +34,7 @@ dialog input{border-radius:10px}
 </head>
 <body>
 <header>
-  <div class="top"><span>zak<span style="color:#0b8df0">market</span></span><button id="bag">🛒 <small id="num">0</small></button></div>
+  <div class="top"><span>zak<span style="color:#f5c928">market</span></span><button id="bag">🛒 <small id="num">0</small></button></div>
   <input id="search" type="search" placeholder="Search products, sellers…" aria-label="Search">
 </header>
 <section>📍 Cape Town</section>
@@ -53,7 +53,7 @@ dialog input{border-radius:10px}
 const URL_="https://ykgyqtrrdcczvqpoemyu.supabase.co", KEY="sb_publishable_Hu8M0uFAcDNPoCASgCTUnQ_meBrIeRP";
 const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
-const look={All:["🛍️","#0b8df0"],Food:["🧁","#f4585a"],Fashion:["👕","#f7a531"],Home:["🏠","#2a9d5c"],Beauty:["🧴","#c65bd1"],Electronics:["🎧","#333"]};
+const look={All:["🛍️","#f5c928"],Food:["🧁","#f4585a"],Fashion:["👕","#f7a531"],Home:["🏠","#2a9d5c"],Beauty:["🧴","#c65bd1"],Electronics:["🎧","#333"]};
 let products=[], cat="All", who="", where="", how="";
 const bag=[], box=$("box");
 const pic=x=>`<span class="pic">${x.image_url?`<img src="${esc(x.image_url)}" alt="${esc(x.name)}">`:"🛍️"}</span>`;
@@ -64,13 +64,13 @@ function show(){
 }
 function open_(html){box.innerHTML=`<button data-a="close">← Back</button>`+html;if(!box.open)box.showModal()}
 function view(x){
-  open_(`${pic(x)}<h2>${esc(x.name)}</h2><p style="color:#0b8df0">${esc(x.seller_name)}</p><p><strong style="font-size:1.4rem">R ${x.price}</strong></p><div style="position:sticky;bottom:-16px;background:#212121;border-top:1px solid #333;padding:12px 0 16px"><p>Price: <strong style="font-size:1.6rem">R ${x.price}</strong></p><button class="green" data-add="${x.id}">Add to Cart</button></div>`);
+  open_(`${pic(x)}<h2>${esc(x.name)}</h2><p style="color:#f5c928">${esc(x.seller_name)}</p>${x.description?`<p style="white-space:pre-line">${esc(x.description)}</p>`:""}<p><strong style="font-size:1.4rem">R ${x.price}</strong></p><div style="position:sticky;bottom:-16px;background:#212121;border-top:1px solid #333;padding:12px 0 16px"><p>Price: <strong style="font-size:1.6rem">R ${x.price}</strong></p><button class="green" data-add="${x.id}">Add to Cart</button></div>`);
 }
 const fee=()=>how==="deliver"?80:0;
 const total=()=>bag.reduce((s,x)=>s+Number(x.price),0)+fee();
 function openBag(){
   const opt=(v,t)=>`<p><label><input type="radio" name="how" value="${v}" ${how===v?"checked":""} style="width:auto;margin:0 8px 0 0">${t}</label></p>`;
-  open_(`<h2>Your cart</h2>`+(bag.length?bag.map((x,k)=>`<p>${esc(x.name)}, R ${x.price} <button data-r="${k}" style="color:#0b8df0">Remove</button></p>`).join("")+
+  open_(`<h2>Your cart</h2>`+(bag.length?bag.map((x,k)=>`<p>${esc(x.name)}, R ${x.price} <button data-r="${k}" style="color:#f5c928">Remove</button></p>`).join("")+
   `<h2>Collect or deliver?</h2>`+opt("collect","Collect (free)")+opt("deliver","Deliver (R 80, up to 7 days)")+
   (how==="deliver"?`<p>Delivery: R 80</p>`:how==="collect"?`<p>Collect from: ${[...new Set(bag.map(x=>esc(x.seller_name)))].join(", ")}. We'll send the address on WhatsApp.</p>`:"")+
   `<p><strong>Total: R ${total()}</strong></p><input id="who" placeholder="Your name" value="${esc(who)}">`+
