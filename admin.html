@@ -131,7 +131,8 @@ li,form,.partner{background:#1c1c1c;border-color:#2e2e2e;border-radius:16px;box-
 <script>
 const db=supabase.createClient("https://ykgyqtrrdcczvqpoemyu.supabase.co","sb_publishable_Hu8M0uFAcDNPoCASgCTUnQ_meBrIeRP");
 const $=id=>document.getElementById(id);
-const say=t=>$("note").textContent=t;
+const say=t=>$("note").textContent=t.replace(/product (\d+)/,(m,id)=>products.find(p=>p.id==id)?.name||m);
+$("note").onclick=()=>say("");
 
 async function start(){
   const {data:{session}}=await db.auth.getSession();
