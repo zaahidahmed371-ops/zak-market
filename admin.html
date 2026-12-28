@@ -33,6 +33,15 @@ ul:empty::after{content:"Nothing here yet.";color:#6b7280;font-size:.9rem}
 #stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
 #stats div{background:#fff;border:1px solid #e3e1da;border-radius:12px;padding:16px;color:#6b7280;font-size:.85rem}
 #stats b{display:block;font-size:2rem;color:#1f2224}
+nav{display:flex;flex-wrap:wrap;gap:4px;background:#1f1f1d;margin:-20px -16px 16px;padding:10px 12px}
+nav button{width:auto;margin:0;background:none;color:#ddd;font-weight:500}
+nav button.on{background:#3a3a37;color:#fff}
+h3{font-size:1.25rem;margin:24px 0 8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid button{background:#fff;border:1px solid #e3e1da;text-align:left;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:#6b7280;margin:0}
+.grid b{display:block;font-size:2.2rem;color:#1f2224}
+.partner{background:#23231f;color:#e5e5e0;border-radius:18px;padding:20px;margin-top:20px}
+.partner .eyebrow{color:#f5c928}
 </style>
 </head>
 <body>
@@ -44,6 +53,16 @@ ul:empty::after{content:"Nothing here yet.";color:#6b7280;font-size:.9rem}
   <button>Log in</button>
 </form>
 <div id="panel" hidden>
+  <nav><button data-tab="home">Overview</button><button data-tab="sell">Seller applications</button><button data-tab="prod">Product listings</button><button data-tab="ord">Customer orders</button></nav>
+  <section data-page="home">
+    <p class="eyebrow">ZAK Market / Admin</p>
+    <p class="title">Marketplace overview</p>
+    <p>Here's what's happening across your marketplace.</p>
+    <h3>Your marketplace at a glance</h3>
+    <div id="glance" class="grid"></div>
+    <div class="partner"><p class="eyebrow">Delivery partner</p><h3>ZAK Express</h3><p>Orders are collected from the seller and delivered by ZAK Express.</p><button type="button" data-tab="ord">Manage orders →</button></div>
+  </section>
+  <section data-page="ord">
   <p class="eyebrow">Marketplace operations</p>
   <p class="title">Orders</p>
   <p>Review customer orders and manage delivery with ZAK Express.</p>
@@ -52,6 +71,13 @@ ul:empty::after{content:"Nothing here yet.";color:#6b7280;font-size:.9rem}
   <input id="find" type="search" placeholder="Search order, customer or address…" aria-label="Search orders">
   <select id="filter" aria-label="Order status"><option value="">All order statuses</option><option value="New">Awaiting confirmation</option><option value="Confirmed">To prepare</option><option value="Delivered">Delivered</option></select>
   <ul id="orders"></ul>
+  </section>
+  <section data-page="sell">
+  <h2>Sellers</h2>
+  <ul id="sellers"></ul>
+  </section>
+  <section data-page="prod">
+  <h2>Add a product</h2>
   <form id="add">
     <input name="name" placeholder="Product name" required>
     <input name="price" type="number" min="1" step="0.01" placeholder="Price in rand" required>
@@ -60,10 +86,9 @@ ul:empty::after{content:"Nothing here yet.";color:#6b7280;font-size:.9rem}
     <label>Product photo<input id="photo" type="file" accept="image/*"></label>
     <button>Add product</button>
   </form>
-  <h2>Sellers</h2>
-  <ul id="sellers"></ul>
   <h2>Products</h2>
   <ul id="list"></ul>
+  </section>
   <button id="out">Log out</button>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -84,6 +109,7 @@ async function start(){
 async function load(){
   const {data,error}=await db.from("market_products").select("*").order("id",{ascending:false});
   if(error) return say(error.message);
+  products=data; glance();
   $("list").replaceChildren(...data.map(p=>{
     const li=document.createElement("li"), b=document.createElement("button");
     li.textContent=`${p.name}, R${p.price} (${p.seller_name})`;
@@ -99,6 +125,7 @@ async function load(){
 async function loadSellers(){
   const {data,error}=await db.from("market_sellers").select("*").order("approved");
   if(error) return say(error.message);
+  sellers=data; glance();
   $("sellers").replaceChildren(...data.map(x=>{
     const li=document.createElement("li"), b=document.createElement("button");
     li.style.whiteSpace="pre-line";
@@ -113,10 +140,25 @@ async function loadSellers(){
   }));
 }
 let orders=[];
+let sellers=[], products=[];
+function glance(){
+  const ok=sellers.filter(x=>x.approved).length;
+  $("glance").replaceChildren(...[["Approved sellers",ok,"sell"],["Awaiting approval",sellers.length-ok,"sell"],["All products",products.length,"prod"],["Customer orders",orders.length,"ord"]].map(([t,v,tab])=>{
+    const d=document.createElement("button"), big=document.createElement("b");
+    d.type="button"; d.dataset.tab=tab; big.textContent=v; d.append(t,big); return d;
+  }));
+}
+function tab(name){
+  document.querySelectorAll("[data-page]").forEach(p=>p.hidden=p.dataset.page!==name);
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===name));
+  scrollTo(0,0);
+}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-tab]");if(t)tab(t.dataset.tab)});
+tab("home");
 async function loadOrders(){
   const {data,error}=await db.from("market_orders").select("*").order("id",{ascending:false});
   if(error) return say(error.message);
-  orders=data; showOrders();
+  orders=data; showOrders(); glance();
 }
 function showOrders(){
   const n=st=>orders.filter(o=>o.status===st).length;
