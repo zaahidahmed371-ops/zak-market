@@ -222,7 +222,7 @@ function showOrders(){
   }));
 }
 $("refresh").onclick=()=>{loadOrders();loadSellers();load()};
-$("find").oninput=$("filter").onchange=showOrders;
+  $("find").oninput=$("filter").onchange=$("day").onchange=showOrders;
 $("login").onsubmit=async e=>{
   e.preventDefault();
   const {error}=await db.auth.signInWithPassword(Object.fromEntries(new FormData(e.target)));
