@@ -84,7 +84,7 @@ function send(){
   const items=bag.map(x=>`${x.name} (${x.seller_name}) - R${x.price}`).join("\n");
   const place=how==="deliver"?where.trim():"COLLECT";
   const line=how==="deliver"?"Delivery: R80 (up to 7 days)":"I will collect from each shop. Please send me the address.";
-  fetch(URL_+"/rest/v1/market_orders",{method:"POST",keepalive:true,headers:{apikey:KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({customer_name:who.trim().slice(0,100),address:place.slice(0,300),items:items.slice(0,2000),total:total()})}).catch(()=>{});
+  fetch(URL_+"/rest/v1/market_orders",{method:"POST",keepalive:true,headers:{apikey:KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({customer_name:who.trim().slice(0,100),address:place.slice(0,300),items:items.slice(0,2000),total:total(),item_ids:bag.map(x=>x.id)})}).catch(()=>{});
   location.href="https://wa.me/27768418018?text="+encodeURIComponent(`Hi ZAK, I'd like to order:\n${items}\n${line}\nTotal: R${total()}\nName: ${who}`+(how==="deliver"?`\nAddress: ${place}`:""));
 }
 box.onchange=e=>{if(e.target.name==="how"){how=e.target.value;openBag()}};
