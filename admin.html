@@ -73,6 +73,9 @@ li,form,.partner{background:#1c1c1c;border-color:#2e2e2e;border-radius:16px;box-
 #orders li.New{border:2px solid #f5c928;background:#2b2610}
 #orders li.New::before{content:"● NEW ORDER";display:block;color:#f5c928;font-weight:800;font-size:1.1rem}
 #note:not(:empty){position:fixed;left:16px;right:16px;bottom:16px;z-index:20;margin:0;padding:16px;background:#f5c928;color:#121212;font-weight:700;box-shadow:0 6px 24px #000a}
+nav{position:fixed;top:0;bottom:0;left:0;width:240px;margin:0;padding:24px 12px;flex-direction:column;flex-wrap:nowrap;z-index:30;border-right:4px solid #f5c928;transform:translateX(-110%);transition:.2s}
+nav.open{transform:none}
+nav button{width:100%;text-align:left}
 </style>
 </head>
 <body>
