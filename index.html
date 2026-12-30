@@ -61,7 +61,7 @@ const pic=x=>`<span class="pic">${x.image_url?`<img src="${esc(x.image_url)}" al
 function show(){
   const q=$("search").value.toLowerCase();
   $("cats").innerHTML=["All",...new Set(products.map(x=>x.category))].map(c=>{const l=look[c]||look.All;return `<button class="${c===cat?"on":""}" data-c="${esc(c)}"><b style="background:${l[1]}">${l[0]}</b>${esc(c)}</button>`}).join("");
-  $("shop").innerHTML=products.filter(x=>(cat==="All"||x.category===cat)&&(x.name+" "+x.seller_name).toLowerCase().includes(q)).map(x=>`<button class="item" data-id="${x.id}">${pic(x)}<span>${esc(x.name)}</span><span><strong>R ${x.price}</strong></span></button>`).join("")||"<p>No products found.</p>";
+  $("shop").innerHTML=products.filter(x=>(cat==="All"||x.category===cat)&&(x.name+" "+x.seller_name).toLowerCase().includes(q)).map(x=>`<button class="item" data-id="${x.id}">${pic(x)}<span>${esc(x.name)}</span><span class="by">${esc(x.seller_name)}</span><span class="cost">R ${x.price}</span>${x.stock>0?"":`<span class="sold">Out of stock</span>`}</button>`).join("")||"<p>No products found.</p>";
 }
 function open_(html){box.innerHTML=`<button data-a="close">← Back</button>`+html;if(!box.open)box.showModal()}
 function view(x){
