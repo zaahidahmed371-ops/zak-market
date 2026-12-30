@@ -90,7 +90,7 @@ const fee=()=>how==="deliver"?80:0;
 const total=()=>bag.reduce((s,x)=>s+Number(x.price),0)+fee();
 function openBag(){
   const opt=(v,t)=>`<p><label><input type="radio" name="how" value="${v}" ${how===v?"checked":""} style="width:auto;margin:0 8px 0 0">${t}</label></p>`;
-  open_(`<h2>Your cart</h2>`+(bag.length?bag.map((x,k)=>`<p>${esc(x.name)}, R ${x.price} <button data-r="${k}" style="color:#f5c928">Remove</button></p>`).join("")+
+  open_(`<h2>Your cart</h2>`+(bag.length?[...new Set(bag)].map(x=>`<p>${esc(x.name)}, R ${x.price} <button class="q" data-less="${x.id}">−</button> ${bag.filter(y=>y.id==x.id).length} <button class="q" data-add="${x.id}">+</button></p>`).join("")+
   `<h2>Collect or deliver?</h2>`+opt("collect","Collect (free)")+opt("deliver","Deliver (R 80, up to 7 days)")+
   (how==="deliver"?`<p>Delivery: R 80</p>`:how==="collect"?`<p>Collect from: ${[...new Set(bag.map(x=>esc(x.seller_name)))].join(", ")}. We'll send the address on WhatsApp.</p>`:"")+
   `<p><strong>Total: R ${total()}</strong></p><input id="who" placeholder="Your name" value="${esc(who)}">`+
