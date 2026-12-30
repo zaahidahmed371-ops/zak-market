@@ -114,6 +114,7 @@ box.onclick=e=>{
   if(d.a==="send") send();
     if(d.add){const p=products.find(x=>x.id==d.add);if(bag.filter(x=>x.id==p.id).length>=p.stock) return alert("Only "+p.stock+" in stock.");bag.push(p);$("num").textContent=bag.length;openBag()}
   if(d.r){bag.splice(+d.r,1);$("num").textContent=bag.length;openBag()}
+  if(d.less){bag.splice(bag.findIndex(x=>x.id==d.less),1);$("num").textContent=bag.length;openBag()}
 };
 $("shop").onclick=e=>{const b=e.target.closest("[data-id]");if(b)view(products.find(x=>x.id==b.dataset.id))};
 $("cats").onclick=e=>{const b=e.target.closest("[data-c]");if(b){cat=b.dataset.c;show()}};
