@@ -65,7 +65,7 @@ function show(){
 }
 function open_(html){box.innerHTML=`<button data-a="close">← Back</button>`+html;if(!box.open)box.showModal()}
 function view(x){
-  open_(`${pic(x)}<h2>${esc(x.name)}</h2><p style="color:#f5c928">${esc(x.seller_name)}</p>${x.description?`<p style="white-space:pre-line">${esc(x.description)}</p>`:""}<p><strong style="font-size:1.4rem">R ${x.price}</strong></p><div style="position:sticky;bottom:-16px;background:#212121;border-top:1px solid #333;padding:12px 0 16px"><p>Price: <strong style="font-size:1.6rem">R ${x.price}</strong></p><button class="green" data-add="${x.id}">Add to Cart</button></div>`);
+  open_(`${pic(x)}<h2>${esc(x.name)}</h2><p style="color:#f5c928">${esc(x.seller_name)}</p>${x.description?`<p style="white-space:pre-line">${esc(x.description)}</p>`:""}<p><strong style="font-size:1.4rem">R ${x.price}</strong></p><div style="position:sticky;bottom:-16px;background:#212121;border-top:1px solid #333;padding:12px 0 16px"><p>Price: <strong style="font-size:1.6rem">R ${x.price}</strong></p>${x.stock>0?`<button class="green" data-add="${x.id}">Add to Cart</button>`:`<button class="green" disabled style="background:#555">Out of stock</button>`}</div>`);
 }
 const fee=()=>how==="deliver"?80:0;
 const total=()=>bag.reduce((s,x)=>s+Number(x.price),0)+fee();
