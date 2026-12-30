@@ -194,7 +194,7 @@ let orders=[];
 let sellers=[], products=[];
 function glance(){
   const ok=sellers.filter(x=>x.approved).length;
-  $("glance").replaceChildren(...[["Approved sellers",ok,"sell"],["Awaiting approval",sellers.length-ok,"sell"],["All products",products.length,"prod"],["Customer orders",orders.length,"ord"]].map(([t,v,tab])=>{
+  $("glance").replaceChildren(...[["Approved sellers",ok,"sell"],["Awaiting approval",sellers.length-ok,"sell"],["All products",products.length,"prod"],["Customer orders",orders.length,"ord"],["Commission earned","R"+orders.filter(o=>o.status!=="New").reduce((s,o)=>s+(o.total-(o.address==="COLLECT"?0:80))*0.05,0).toFixed(2),"ord"]].map(([t,v,tab])=>{
     const d=document.createElement("button"), big=document.createElement("b");
     d.type="button"; d.dataset.tab=tab; big.textContent=v; d.append(t,big); return d;
   }));
