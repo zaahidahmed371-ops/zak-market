@@ -113,7 +113,7 @@ async function load(){
   $("count").textContent=data.length;
   $("list").replaceChildren(...data.map(p=>{
     const li=document.createElement("li"), b=document.createElement("button");
-    li.textContent=`${p.name}, R${p.price}`;
+   li.textContent=`${p.name}, R${p.price} · Stock: ${p.stock}`; 
     b.textContent="Delete";
     b.onclick=async()=>{
       if(b.textContent==="Delete") return b.textContent="Tap again to delete";
