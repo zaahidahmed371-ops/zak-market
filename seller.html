@@ -74,6 +74,7 @@ textarea{width:100%;font:inherit;padding:13px;margin-top:8px;border:1px solid #3
   <form id="add">
     <input name="name" placeholder="Product name" required>
     <input name="price" type="number" min="1" step="0.01" placeholder="Price in rand" required>
+ <input name="stock" type="number" min="0" step="1" placeholder="Quantity in stock" required>
     <select name="category"><option>Food</option><option>Fashion</option><option>Home</option><option>Beauty</option><option>Electronics</option></select>
     <textarea name="description" maxlength="1000" rows="4" placeholder="Description: size, colour, what is included"></textarea>
     <label>Product photo<input id="photo" type="file" accept="image/*" required></label>
