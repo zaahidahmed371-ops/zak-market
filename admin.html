@@ -155,6 +155,15 @@ li.dataset.s=(p.name+" "+p.seller_name).toLowerCase(); li.dataset.c=p.category; 
   if(p.image_url) img.src=p.image_url;
 name.textContent=p.name; price.textContent="R"+p.price; who.textContent=p.seller_name+" · Stock: "+p.stock;
 info.append(name,price,who); li.append(img,info);
+const ed=document.createElement("button");
+ed.textContent="Edit stock";
+ed.onclick=async()=>{
+  const v=prompt("How many in stock?",p.stock);
+  if(v===null||!/^\d+$/.test(v.trim())) return;
+  const {data,error}=await db.from("market_products").update({stock:Number(v)}).eq("id",p.id).select();
+  say(error?error.message:data.length?"Stock updated.":"Stock did not change."); load();
+};
+info.append(ed);
     b.textContent="Delete";
     b.onclick=async()=>{
       if(b.textContent==="Delete") return b.textContent="Tap again to delete";
