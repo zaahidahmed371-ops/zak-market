@@ -45,51 +45,35 @@ dialog input{border-radius:10px}
 .deal strong{display:block;font-size:1.6rem;line-height:1.2;margin-top:6px}
 .deal p{margin:6px 0 0}
 .q{width:36px;height:36px;margin:0 6px;border-radius:50%;background:#f5c928;color:#121212;font-weight:800}
-/* market poster look */
-body,header{background:#fff4dc;color:#111}
-header{border-bottom:3px solid #111}
-.top span span{color:#e8380d!important}
-.town{font-size:.8rem;letter-spacing:0;border:2px solid #111;border-radius:8px;padding:5px 10px;background:#fff;transform:rotate(3deg)}
-input{background:#fff;color:#111;border:3px solid #111;border-radius:10px;box-shadow:4px 4px 0 #111}
-section{background:none;padding:16px 12px}
-h2{display:inline-block;background:#111;color:#fff4dc;padding:5px 12px;text-transform:uppercase;transform:rotate(-2deg)}
-.hero{position:relative;overflow:hidden;background:#e8380d;color:#fff;border:3px solid #111;border-radius:14px;box-shadow:6px 6px 0 #111}
-.hero h1{font-size:2.2rem;text-transform:uppercase}
-.hero p{max-width:68%}
-.hero a{background:#ffd000;color:#111;border:3px solid #111;border-radius:10px;box-shadow:4px 4px 0 #111}
-.hero span{position:absolute;right:8px;bottom:4px;font-size:4.5rem}
-#cats b{border:3px solid #111;border-radius:14px;box-shadow:4px 4px 0 #111}
-#cats button{padding:0 2px 6px}
-#cats .on{color:#e8380d;font-weight:800}
-#shop{gap:16px}
-.item{background:#fff;color:#111;border:3px solid #111;border-radius:12px;box-shadow:5px 5px 0 #111}
-.item .by{color:#555}
-.item .cost{display:inline-block;margin:6px 10px 0;background:#ffd000;color:#111;border:2px solid #111;border-radius:6px;padding:2px 10px;transform:rotate(-3deg)}
-p a{color:#b32a08!important}
-nav{left:10px;right:10px;bottom:10px;background:#111;border:0;border-radius:14px}
-nav b{background:#ffd000;color:#111;border-radius:6px;padding:0 6px}
-dialog{background:#fff4dc;color:#111;border:3px solid #111}
-dialog input{box-shadow:none}
-dialog p[style],dialog a{color:#b32a08!important}
-dialog div[style]{background:#fff4dc!important;color:#111}
-.q{background:#ffd000;border:2px solid #111}
-body{padding-bottom:100px}
-/* movement */
-.tick{overflow:hidden;white-space:nowrap;background:#111;color:#ffd000;font-weight:800;margin-top:10px}
-.tick p{display:inline-block;margin:0;padding:9px 0 9px 100%;animation:tick 14s linear infinite}
-@keyframes tick{to{transform:translateX(-100%)}}
-.hero span{animation:ride 2.5s ease-in-out infinite alternate}
-@keyframes ride{from{transform:translateX(-70px) rotate(-6deg)}to{transform:none}}
-.hero a{animation:pulse 1.4s ease-in-out infinite alternate}
-@keyframes pulse{to{transform:scale(1.08)}}
-.item{transition:transform .15s}
-.item:active{transform:scale(.95)}
-.pop{position:fixed;font-size:2rem;z-index:9;pointer-events:none;animation:pop .9s ease-out forwards}
-@keyframes pop{to{transform:translate(var(--x),var(--y)) rotate(200deg);opacity:0}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.tick p{padding-left:12px;white-space:normal}}
-#cats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 8px;overflow:visible}
-#cats button{min-width:0}
-#cats b{width:64px;height:64px}
+/* clean look */
+body,header{background:#fff;color:#111}
+header{border-bottom:1px solid #e6e6e6}
+.top span span{color:#111!important;background:#ffc400;border-radius:4px;padding:0 4px;margin-left:2px}
+.town{font-size:.8rem;font-weight:500;letter-spacing:0;color:#555}
+input{background:#f2f2f2;color:#111;border-radius:10px}
+section{background:none;padding:16px}
+h2{font-size:1.1rem}
+.hero{margin:12px 16px;padding:22px 20px;border-radius:12px;background:#111;color:#fff}
+.hero h1{font-size:1.5rem}
+.hero p{color:#ccc}
+.hero a{background:#ffc400;color:#111;border-radius:8px}
+#cats{gap:8px;padding-bottom:4px}
+#cats button{display:flex;align-items:center;gap:6px;white-space:nowrap;border:1px solid #ddd;border-radius:99px;padding:8px 14px;font-size:.9rem}
+#cats b{display:inline;width:auto;height:auto;margin:0;background:none!important;font-size:1rem;filter:grayscale(1)}
+#cats .on{background:#111;border-color:#111;color:#fff}
+#shop{gap:12px}
+.item{background:#fff;color:#111;border:1px solid #e6e6e6;border-radius:10px}
+.item .by{color:#666}
+.item .cost{color:#111;font-size:1.15rem}
+p a,dialog a{color:#111!important}
+nav{background:#fff;border-top:1px solid #e6e6e6}
+nav button,nav a{color:#111}
+nav i{filter:grayscale(1)}
+nav b{background:#ffc400;border-radius:99px;padding:0 6px}
+dialog{background:#fff;color:#111}
+dialog p[style]{color:#555!important}
+dialog div[style]{background:#fff!important;border-top-color:#e6e6e6!important}
+.q{background:#f2f2f2;color:#111}
 </style>
 </head>
 <body>
@@ -97,12 +81,10 @@ body{padding-bottom:100px}
   <div class="top"><span>zak<span style="color:#f5c928">market</span></span><small class="town">📍 Cape Town</small></div>
   <input id="search" type="search" placeholder="Search products, sellers…" aria-label="Search">
 </header>
-<div class="tick"><p>🛵 Delivered by ZAK Express ✨ Shop local Cape Town ✨ Collect for free 🛍️ Sell with us 🎉</p></div>
 <div class="hero">
   <h1>Local goodies,<br>brought to your door</h1>
   <p>Shop from Cape Town sellers. Delivered by ZAK Express.</p>
   <a href="#shop">Start shopping</a>
-  <span aria-hidden="true">🛵</span>
 </div>
   <section><h2>Featured categories</h2><div id="cats"></div></section>
 <section><h2>Shop now</h2><div id="shop">Loading…</div></section>
@@ -129,7 +111,7 @@ who=get("zm_me",{}).name||""; where=get("zm_addr",[])[0]||"";
 const pic=x=>`<span class="pic">${x.image_url?`<img src="${esc(x.image_url)}" alt="${esc(x.name)}">`:"🛍️"}</span>`;
 function show(){
   const q=$("search").value.toLowerCase();
-  $("cats").innerHTML=[...new Set([...Object.keys(look),...products.map(x=>x.category)])].map(c=>{const l=look[c]||look.All;return `<button class="${c===cat?"on":""}" data-c="${esc(c)}"><b style="background:${l[1]}">${l[0]}</b>${esc(c)}</button>`}).join("");
+  $("cats").innerHTML=["All",...new Set(products.map(x=>x.category))].map(c=>{const l=look[c]||look.All;return `<button class="${c===cat?"on":""}" data-c="${esc(c)}"><b style="background:${l[1]}">${l[0]}</b>${esc(c)}</button>`}).join("");
   $("shop").innerHTML=products.filter(x=>(cat==="All"||x.category===cat)&&(x.name+" "+x.seller_name).toLowerCase().includes(q)).map(x=>`<button class="item" data-id="${x.id}">${pic(x)}<span>${esc(x.name)}</span><span class="by">${esc(x.seller_name)}</span><span class="cost">R ${x.price}</span>${x.stock>0?"":`<span class="sold">Out of stock</span>`}</button>`).join("")||"<p>No products found.</p>";
 }
 function open_(html){box.innerHTML=`<button data-a="close">← Back</button>`+html;if(!box.open)box.showModal()}
@@ -160,21 +142,13 @@ function send(){
   fetch(URL_+"/rest/v1/market_orders",{method:"POST",keepalive:true,headers:{apikey:KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({customer_name:who.trim().slice(0,100),address:place.slice(0,300),items:items.slice(0,2000),total:total(),item_ids:bag.map(x=>x.id)})}).catch(()=>{});
   location.href="https://wa.me/27768418018?text="+encodeURIComponent(`Hi ZAK, I'd like to order:\n${items}\n${line}\nTotal: R${total()}\nName: ${who}\nRef: ${ref}`+(how==="deliver"?`\nAddress: ${place}`:""));
 }
-function party(){
-  for(let i=0;i<14;i++){
-    const c=document.createElement("span");
-    c.className="pop";c.textContent=["🎉","✨","🛍️"][i%3];
-    c.style.cssText=`left:50%;top:50%;--x:${Math.random()*300-150}px;--y:${Math.random()*400-250}px`;
-    box.appendChild(c);setTimeout(()=>c.remove(),900);
-  }
-}
 box.onchange=e=>{if(e.target.name==="how"){how=e.target.value;openBag()}};
 box.oninput=e=>{if(e.target.id==="who")who=e.target.value;if(e.target.id==="where")where=e.target.value};
 box.onclick=e=>{
   const d=e.target.dataset;
   if(d.a==="close") box.close();
   if(d.a==="send") send();
-    if(d.add){const p=products.find(x=>x.id==d.add);if(bag.filter(x=>x.id==p.id).length>=p.stock) return alert("Only "+p.stock+" in stock.");bag.push(p);$("num").textContent=bag.length;openBag();party()}
+    if(d.add){const p=products.find(x=>x.id==d.add);if(bag.filter(x=>x.id==p.id).length>=p.stock) return alert("Only "+p.stock+" in stock.");bag.push(p);$("num").textContent=bag.length;openBag()}
   if(d.r){bag.splice(+d.r,1);$("num").textContent=bag.length;openBag()}
   if(d.less){bag.splice(bag.findIndex(x=>x.id==d.less),1);$("num").textContent=bag.length;openBag()}
 };
