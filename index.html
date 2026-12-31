@@ -90,6 +90,21 @@ dialog div[style]{background:#fff!important;border-top-color:#e6e6e6!important}
 @keyframes up{from{opacity:0;translate:0 30px}}
 .toast{background:#16a34a;color:#fff;border-radius:8px;padding:10px;text-align:center;font-weight:700;animation:up .4s both}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+#slides .hero{position:relative;overflow:hidden;background-size:200% 200%!important;animation:shift 4s ease-in-out infinite alternate}
+@keyframes shift{to{background-position:100% 100%}}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;background:#fff3;pointer-events:none;animation:bob 3s ease-in-out infinite alternate}
+.hero::before{width:150px;height:150px;right:-30px;top:-40px}
+.hero::after{width:70px;height:70px;right:100px;bottom:-25px;animation-delay:-1.5s}
+@keyframes bob{to{translate:-20px 20px;scale:1.3}}
+.hero i{position:absolute;right:18px;bottom:16px;font-style:normal;font-size:4rem;animation:float 1.1s ease-in-out infinite alternate}
+@keyframes float{from{transform:translateY(6px) rotate(-10deg)}to{transform:translateY(-14px) rotate(10deg)}}
+.hero.on h1,.hero.on p{animation:in .7s both}
+.hero.on p{animation-delay:.2s}
+@keyframes in{from{opacity:0;translate:50px 0}}
+.s2 i{animation-name:ride!important}
+@keyframes ride{from{transform:translateX(-50px)}to{transform:translateX(4px)}}
+.hero p{max-width:70%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
 </style>
 </head>
 <body>
@@ -98,9 +113,9 @@ dialog div[style]{background:#fff!important;border-top-color:#e6e6e6!important}
   <input id="search" type="search" placeholder="Search products, sellers…" aria-label="Search">
 </header>
 <div id="slides">
-  <div class="hero s1"><h1>Shop local,<br>love Cape Town</h1><p>Every order supports a local seller.</p><a href="#shop">Shop now</a></div>
-  <div class="hero s2"><h1>Collect for free</h1><p>Or have it delivered by ZAK Express for R80.</p><a href="#shop">Find something</a></div>
-  <div class="hero s3"><h1>Order on WhatsApp</h1><p>No sign-up. Talk to a real person.</p><a href="#shop">Start an order</a></div>
+  <div class="hero s1"><h1>Shop local,<br>love Cape Town</h1><p>Every order supports a local seller.</p><a href="#shop">Shop now</a><i aria-hidden="true">🛍️</i></div>
+  <div class="hero s2"><h1>Collect for free</h1><p>Or have it delivered by ZAK Express for R80.</p><a href="#shop">Find something</a><i aria-hidden="true">🛵</i></div>
+  <div class="hero s3"><h1>Order on WhatsApp</h1><p>No sign-up. Talk to a real person.</p><a href="#shop">Start an order</a><i aria-hidden="true">💬</i></div>
 </div>
   <section><h2>Featured categories</h2><div id="cats"></div></section>
 <section><h2>Shop now</h2><div id="shop">Loading…</div></section>
@@ -171,6 +186,8 @@ box.onclick=e=>{
 $("shop").onclick=e=>{const b=e.target.closest("[data-id]");if(b)view(products.find(x=>x.id==b.dataset.id))};
 $("cats").onclick=e=>{const b=e.target.closest("[data-c]");if(b){cat=b.dataset.c;show()}};
 $("search").oninput=show;
+const seen=new IntersectionObserver(list=>list.forEach(e=>e.target.classList.toggle("on",e.isIntersecting)),{threshold:.6});
+[...$("slides").children].forEach(h=>seen.observe(h));
 setInterval(()=>{
   const s=$("slides");
   if(box.open||matchMedia("(prefers-reduced-motion:reduce)").matches) return;
