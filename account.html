@@ -5,48 +5,76 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Account - ZAK Market</title>
 <style>
-*{box-sizing:border-box;margin:0}
-body{background:#121212;color:#eee;font:17px/1.4 system-ui,sans-serif;max-width:600px;margin:auto;padding:0 0 90px}
-header{background:#ffc400;color:#121212;padding:24px 20px 56px;border-radius:0 0 28px 28px}
-h1{font-size:30px}
-.track{background:#212121;margin:-36px 14px 14px;padding:20px 14px;border-radius:18px;border:2px dashed #ffc400}
-ol{list-style:none;padding:0;display:flex;margin-top:16px;text-align:center;font-size:13px;color:#aaa}
-li{flex:1;position:relative;padding-top:24px}
-li::before{content:"";position:absolute;top:0;left:calc(50% - 8px);width:16px;height:16px;border-radius:50%;border:3px solid #ffc400;background:#212121;z-index:1}
-li+li::after{content:"";position:absolute;top:7px;right:50%;width:100%;border-top:2px dashed #555}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 14px}
-.tile{background:#212121;color:inherit;border:0;border-radius:18px;padding:18px 14px;font:inherit;text-align:left;min-height:110px;cursor:pointer}
-.tile span{display:block;font-size:30px;margin-bottom:8px}
-.wide{grid-column:1/-1;min-height:0;border-left:6px solid #ffc400}
-#msg{color:#ffc400;padding:14px 20px;min-height:52px}
-nav{position:fixed;bottom:12px;left:14px;right:14px;max-width:572px;margin:auto;display:flex;background:#2b2b2b;border-radius:40px;padding:6px}
-nav a{flex:1;text-align:center;padding:12px;border-radius:40px;color:#eee;text-decoration:none}
-nav a[aria-current]{background:#ffc400;color:#121212;font-weight:700}
+*{box-sizing:border-box}
+body{margin:0;background:#fff4dc;color:#111;font:17px/1.4 system-ui,sans-serif;padding-bottom:100px}
+header{padding:14px 16px;border-bottom:3px solid #111;font-size:1.7rem;font-weight:800}
+header span{color:#e8380d}
+main{max-width:600px;margin:auto;padding:16px 14px}
+h1{margin:0;text-transform:uppercase}
+h2{display:inline-block;margin:0 0 16px;background:#111;color:#fff4dc;padding:5px 12px;text-transform:uppercase;transform:rotate(-2deg)}
+.hero,.card,.tile{border:3px solid #111;border-radius:12px;box-shadow:5px 5px 0 #111}
+.hero{background:#e8380d;color:#fff;padding:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.tile{background:#fff;color:#111;text-decoration:none;font-weight:700;padding:16px}
+.tile span{display:block;font-size:2rem}
+.card{background:#fff;padding:14px;margin-bottom:16px;overflow-wrap:anywhere}
+.btn{display:inline-block;margin:4px 6px 0 0;background:#ffd000;color:#111;border:3px solid #111;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;text-decoration:none}
+input,select,textarea{width:100%;font:inherit;padding:11px;margin:6px 0;border:3px solid #111;border-radius:10px;background:#fff;color:#111}
+nav{position:fixed;bottom:10px;left:10px;right:10px;display:flex;background:#111;border-radius:14px}
+nav a{flex:1;text-align:center;padding:16px;color:#fff;text-decoration:none}
+#msg{font-weight:700;color:#b32a08}
+@media print{header,nav,h2,.btn,.card:not(.print){display:none}body{background:#fff}.card{box-shadow:none}}
 </style>
 </head>
 <body>
-<header><h1>Welcome back</h1><p>Your ZAK Market account</p></header>
-<section class="track">
-  <strong>No parcels on the way yet</strong>
-  <ol><li>Ordered</li><li>Picked up</li><li>On the way</li><li>Delivered</li></ol>
-</section>
-<div class="grid">
-  <button class="tile"><span>📦</span>My orders</button>
-  <button class="tile"><span>🧾</span>Invoices</button>
-  <button class="tile"><span>📍</span>Address book</button>
-  <button class="tile"><span>⭐</span>Product reviews</button>
-  <button class="tile"><span>💰</span>Credit and refunds</button>
-  <button class="tile"><span>⚙️</span>Account settings</button>
-</div>
-<p id="msg" role="status"></p>
-<nav>
-  <a href="index.html">Home</a>
-  <a href="account.html" aria-current="page">Account</a>
-</nav>
+<header>zak<span>market</span></header>
+<main id="app"></main>
+<nav><a href="index.html">⌂ Home</a><a href="#">👤 Account</a></nav>
 <script>
-document.querySelectorAll('.tile').forEach(function(b){
-  b.onclick=function(){document.getElementById('msg').textContent=b.lastChild.textContent+' is coming soon.';};
-});
+const $=id=>document.getElementById(id);
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const orders=()=>get("zm_orders",[]), addr=()=>get("zm_addr",[]);
+const wa=t=>location.href="https://wa.me/27768418018?text="+encodeURIComponent(t);
+const day=d=>new Date(d).toLocaleDateString("en-ZA",{day:"numeric",month:"short",year:"numeric"});
+const card=h=>`<div class="card">${h}</div>`;
+const btn=(a,t,v="")=>`<button class="btn" data-a="${a}" data-v="${esc(v)}">${t}</button>`;
+const none=card(`<p>No orders saved on this phone yet.</p><a class="btn" href="index.html">Start shopping</a>`);
+const opts=list=>list.map(x=>`<option>${esc(x)}</option>`).join("");
+const pages={orders:["📦","My orders"],invoices:["🧾","Invoices"],address:["📍","Address book"],reviews:["⭐","Product reviews"],credit:["💰","Returns and refunds"],settings:["⚙️","Account settings"]};
+const views={
+  orders:()=>orders().map(o=>card(`<b>${esc(o.ref)}</b> · ${day(o.date)}<p>${o.items.map(i=>esc(i.name)).join(", ")}</p><p><b>R ${esc(o.total)}</b></p>${btn("ask","Ask about this order",o.ref)}`)).join("")||none,
+  invoices:()=>orders().map(o=>card(`<b>Order summary ${esc(o.ref)}</b><p>${day(o.date)}</p>${o.items.map(i=>`<p>${esc(i.name)} (${esc(i.seller)}): R ${esc(i.price)}</p>`).join("")}<p>Delivery: R ${esc(o.fee)}</p><p><b>Total: R ${esc(o.total)}</b></p><p><small>Not a tax invoice or proof of payment.</small></p>${btn("print","Save or print")}`)).join("")||none,
+  address:()=>addr().map((a,i)=>card(`<p>${esc(a)}</p>${i?btn("first","Use at checkout",a):"<p><b>✓ Used at checkout</b></p>"}${btn("remove","Remove",a)}`)).join("")+card(`<input id="new" placeholder="New delivery address" aria-label="New delivery address">${btn("add","Save address")}`),
+  reviews:()=>{const items=[...new Set(orders().flatMap(o=>o.items.map(i=>i.name)))];return items.length?card(`<select id="item" aria-label="Product">${opts(items)}</select><select id="stars" aria-label="Rating">${opts(["⭐⭐⭐⭐⭐","⭐⭐⭐⭐","⭐⭐⭐","⭐⭐","⭐"])}</select><textarea id="text" rows="4" placeholder="Your review" aria-label="Your review"></textarea>${btn("review","Send on WhatsApp")}`):none},
+  credit:()=>orders().length?card(`<p>Ask for a return or refund. <a href="terms.html">Read the policy</a>.</p><select id="ref" aria-label="Order">${opts(orders().map(o=>o.ref))}</select><textarea id="why" rows="4" placeholder="What went wrong?" aria-label="What went wrong?"></textarea>${btn("refund","Send on WhatsApp")}`):none,
+  settings:()=>card(`<label>Your name<input id="name" value="${esc(get("zm_me",{}).name)}"></label>${btn("save","Save")}<p id="msg" role="status"></p>`)+card(`<p>Your details are saved on this phone only.</p>${btn("wipe","Delete my saved details")}`)
+};
+function show(){
+  const p=location.hash.slice(1);
+  if(views[p]) $("app").innerHTML=`<h2>${pages[p][1]}</h2>`+views[p]();
+  else{
+    const o=orders()[0];
+    $("app").innerHTML=`<div class="hero"><h1>Hi ${esc(get("zm_me",{}).name||"there")}!</h1><p>${o?`Last order: ${esc(o.ref)}, ${day(o.date)}`:"Welcome to your account."}</p></div><div class="grid">${Object.entries(pages).map(([k,v])=>`<a class="tile" href="#${k}"><span>${v[0]}</span>${v[1]}</a>`).join("")}</div>`;
+  }
+  scrollTo(0,0);
+}
+$("app").onclick=e=>{
+  const {a,v}=e.target.dataset;
+  if(!a) return;
+  if(a==="ask") wa(`Hi ZAK, I have a question about order ${v}.`);
+  if(a==="print"){document.querySelectorAll(".card").forEach(c=>c.classList.remove("print"));e.target.closest(".card").classList.add("print");print()}
+  if(a==="add"&&$("new").value.trim()){set("zm_addr",[...new Set([...addr(),$("new").value.trim()])]);show()}
+  if(a==="first"){set("zm_addr",[v,...addr().filter(x=>x!==v)]);show()}
+  if(a==="remove"){set("zm_addr",addr().filter(x=>x!==v));show()}
+  if(a==="review"&&$("text").value.trim()) wa(`Product review\n${$("item").value}\n${$("stars").value}\n${$("text").value.trim()}`);
+  if(a==="refund"&&$("why").value.trim()) wa(`Return or refund request\nOrder: ${$("ref").value}\n${$("why").value.trim()}`);
+  if(a==="save"){set("zm_me",{name:$("name").value.trim()});$("msg").textContent="Saved."}
+  if(a==="wipe"&&confirm("Delete your name, addresses and order history from this phone?")){["zm_me","zm_addr","zm_orders"].forEach(k=>{try{localStorage.removeItem(k)}catch{}});show()}
+};
+onhashchange=show;
+show();
 </script>
 </body>
 </html>
