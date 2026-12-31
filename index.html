@@ -74,6 +74,22 @@ dialog{background:#fff;color:#111}
 dialog p[style]{color:#555!important}
 dialog div[style]{background:#fff!important;border-top-color:#e6e6e6!important}
 .q{background:#f2f2f2;color:#111}
+#slides{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:12px 16px;scrollbar-width:none}
+#slides .hero{flex:0 0 100%;margin:0;min-height:190px;scroll-snap-align:start}
+.hero h1{font-size:1.9rem}
+.s1{background:linear-gradient(120deg,#ffd000,#ff8a00)!important;color:#111!important}
+.s2{background:linear-gradient(120deg,#111,#4b2aa8)!important}
+.s3{background:linear-gradient(120deg,#065f46,#16a34a)!important}
+.hero.s1 p{color:#111}.hero.s2 p,.hero.s3 p{color:#fff}
+.hero.s1 a{background:#111;color:#fff}
+.hero a{animation:beat 1.2s ease-in-out infinite alternate}
+@keyframes beat{to{transform:scale(1.06)}}
+.item{animation:up .6s both;box-shadow:0 4px 14px #0001}
+.item:nth-child(2n){animation-delay:.15s}
+.item:active{transform:scale(.96)}
+@keyframes up{from{opacity:0;translate:0 30px}}
+.toast{background:#16a34a;color:#fff;border-radius:8px;padding:10px;text-align:center;font-weight:700;animation:up .4s both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
@@ -81,10 +97,10 @@ dialog div[style]{background:#fff!important;border-top-color:#e6e6e6!important}
   <div class="top"><span>zak<span style="color:#f5c928">market</span></span><small class="town">📍 Cape Town</small></div>
   <input id="search" type="search" placeholder="Search products, sellers…" aria-label="Search">
 </header>
-<div class="hero">
-  <h1>Local goodies,<br>brought to your door</h1>
-  <p>Shop from Cape Town sellers. Delivered by ZAK Express.</p>
-  <a href="#shop">Start shopping</a>
+<div id="slides">
+  <div class="hero s1"><h1>Shop local,<br>love Cape Town</h1><p>Every order supports a local seller.</p><a href="#shop">Shop now</a></div>
+  <div class="hero s2"><h1>Collect for free</h1><p>Or have it delivered by ZAK Express for R80.</p><a href="#shop">Find something</a></div>
+  <div class="hero s3"><h1>Order on WhatsApp</h1><p>No sign-up. Talk to a real person.</p><a href="#shop">Start an order</a></div>
 </div>
   <section><h2>Featured categories</h2><div id="cats"></div></section>
 <section><h2>Shop now</h2><div id="shop">Loading…</div></section>
@@ -148,13 +164,19 @@ box.onclick=e=>{
   const d=e.target.dataset;
   if(d.a==="close") box.close();
   if(d.a==="send") send();
-    if(d.add){const p=products.find(x=>x.id==d.add);if(bag.filter(x=>x.id==p.id).length>=p.stock) return alert("Only "+p.stock+" in stock.");bag.push(p);$("num").textContent=bag.length;openBag()}
+    if(d.add){const p=products.find(x=>x.id==d.add);if(bag.filter(x=>x.id==p.id).length>=p.stock) return alert("Only "+p.stock+" in stock.");bag.push(p);$("num").textContent=bag.length;openBag();const t=document.createElement("p");t.className="toast";t.textContent="✓ Added to your cart";box.prepend(t)}
   if(d.r){bag.splice(+d.r,1);$("num").textContent=bag.length;openBag()}
   if(d.less){bag.splice(bag.findIndex(x=>x.id==d.less),1);$("num").textContent=bag.length;openBag()}
 };
 $("shop").onclick=e=>{const b=e.target.closest("[data-id]");if(b)view(products.find(x=>x.id==b.dataset.id))};
 $("cats").onclick=e=>{const b=e.target.closest("[data-c]");if(b){cat=b.dataset.c;show()}};
 $("search").oninput=show;
+setInterval(()=>{
+  const s=$("slides");
+  if(box.open||matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const w=s.firstElementChild.offsetWidth+12;
+  s.scrollTo({left:(Math.round(s.scrollLeft/w)+1)%s.children.length*w,behavior:"smooth"});
+},3500);
 $("cart").onclick=openBag;
 $("home").onclick=()=>{cat="All";$("search").value="";show();scrollTo(0,0)};
 $("tocats").onclick=()=>$("cats").scrollIntoView({block:"center"});
