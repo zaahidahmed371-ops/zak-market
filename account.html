@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Account - ZAK Market</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#121212;color:#eee;font:17px/1.4 system-ui,sans-serif;max-width:600px;margin:auto;padding:0 0 90px}
+header{background:#ffc400;color:#121212;padding:24px 20px 56px;border-radius:0 0 28px 28px}
+h1{font-size:30px}
+.track{background:#212121;margin:-36px 14px 14px;padding:20px 14px;border-radius:18px;border:2px dashed #ffc400}
+ol{list-style:none;padding:0;display:flex;margin-top:16px;text-align:center;font-size:13px;color:#aaa}
+li{flex:1;position:relative;padding-top:24px}
+li::before{content:"";position:absolute;top:0;left:calc(50% - 8px);width:16px;height:16px;border-radius:50%;border:3px solid #ffc400;background:#212121;z-index:1}
+li+li::after{content:"";position:absolute;top:7px;right:50%;width:100%;border-top:2px dashed #555}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 14px}
+.tile{background:#212121;color:inherit;border:0;border-radius:18px;padding:18px 14px;font:inherit;text-align:left;min-height:110px;cursor:pointer}
+.tile span{display:block;font-size:30px;margin-bottom:8px}
+.wide{grid-column:1/-1;min-height:0;border-left:6px solid #ffc400}
+#msg{color:#ffc400;padding:14px 20px;min-height:52px}
+nav{position:fixed;bottom:12px;left:14px;right:14px;max-width:572px;margin:auto;display:flex;background:#2b2b2b;border-radius:40px;padding:6px}
+nav a{flex:1;text-align:center;padding:12px;border-radius:40px;color:#eee;text-decoration:none}
+nav a[aria-current]{background:#ffc400;color:#121212;font-weight:700}
+</style>
+</head>
+<body>
+<header><h1>Welcome back</h1><p>Your ZAK Market account</p></header>
+<section class="track">
+  <strong>No parcels on the way yet</strong>
+  <ol><li>Ordered</li><li>Picked up</li><li>On the way</li><li>Delivered</li></ol>
+</section>
+<div class="grid">
+  <button class="tile"><span>📦</span>My orders</button>
+  <button class="tile"><span>🧾</span>Invoices</button>
+  <button class="tile"><span>📍</span>Address book</button>
+  <button class="tile"><span>⭐</span>Product reviews</button>
+  <button class="tile"><span>💰</span>Credit and refunds</button>
+  <button class="tile"><span>⚙️</span>Account settings</button>
+</div>
+<p id="msg" role="status"></p>
+<nav>
+  <a href="shop.html">Home</a>
+  <a href="account.html" aria-current="page">Account</a>
+</nav>
+<script>
+document.querySelectorAll('.tile').forEach(function(b){
+  b.onclick=function(){document.getElementById('msg').textContent=b.lastChild.textContent+' is coming soon.';};
+});
+</script>
+</body>
+</html>
