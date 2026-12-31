@@ -6,24 +6,26 @@
 <title>My Account - ZAK Market</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#fff4dc;color:#111;font:17px/1.4 system-ui,sans-serif;padding-bottom:100px}
-header{padding:14px 16px;border-bottom:3px solid #111;font-size:1.7rem;font-weight:800}
-header span{color:#e8380d}
-main{max-width:600px;margin:auto;padding:16px 14px}
-h1{margin:0;text-transform:uppercase}
-h2{display:inline-block;margin:0 0 16px;background:#111;color:#fff4dc;padding:5px 12px;text-transform:uppercase;transform:rotate(-2deg)}
-.hero,.card,.tile{border:3px solid #111;border-radius:12px;box-shadow:5px 5px 0 #111}
-.hero{background:#e8380d;color:#fff;padding:20px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
-.tile{background:#fff;color:#111;text-decoration:none;font-weight:700;padding:16px}
-.tile span{display:block;font-size:2rem}
-.card{background:#fff;padding:14px;margin-bottom:16px;overflow-wrap:anywhere}
-.btn{display:inline-block;margin:4px 6px 0 0;background:#ffd000;color:#111;border:3px solid #111;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;text-decoration:none}
-input,select,textarea{width:100%;font:inherit;padding:11px;margin:6px 0;border:3px solid #111;border-radius:10px;background:#fff;color:#111}
-nav{position:fixed;bottom:10px;left:10px;right:10px;display:flex;background:#111;border-radius:14px}
-nav a{flex:1;text-align:center;padding:16px;color:#fff;text-decoration:none}
-#msg{font-weight:700;color:#b32a08}
-@media print{header,nav,h2,.btn,.card:not(.print){display:none}body{background:#fff}.card{box-shadow:none}}
+body{margin:0;background:#fff;color:#111;font:16px/1.45 system-ui,sans-serif;padding-bottom:80px}
+header{padding:14px 16px;border-bottom:1px solid #e6e6e6;font-size:1.6rem;font-weight:800}
+header span{background:#ffc400;border-radius:4px;padding:0 4px;margin-left:2px}
+main{max-width:600px;margin:auto;padding:16px}
+h1{margin:0;font-size:1.5rem}
+h2{font-size:1.2rem;margin:0 0 14px}
+.hero{background:#111;color:#fff;border-radius:12px;padding:20px}
+.hero p{margin:6px 0 0;color:#ccc}
+.grid{margin-top:14px;border-top:1px solid #e6e6e6}
+.tile{display:flex;gap:14px;align-items:center;padding:16px 4px;border-bottom:1px solid #e6e6e6;color:#111;text-decoration:none}
+.tile::after{content:"›";margin-left:auto;color:#888;font-size:1.4rem}
+.tile span{filter:grayscale(1)}
+.card{border:1px solid #e6e6e6;border-radius:10px;padding:14px;margin-bottom:12px;overflow-wrap:anywhere}
+.btn{display:inline-block;margin:4px 6px 0 0;background:#ffc400;color:#111;border:0;border-radius:8px;padding:11px 16px;font:inherit;font-weight:600;text-decoration:none}
+input,select,textarea{width:100%;font:inherit;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:8px;background:#fff;color:#111}
+a{color:#111}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:1px solid #e6e6e6}
+nav a{flex:1;text-align:center;padding:16px;text-decoration:none}
+#msg{font-weight:600}
+@media print{header,nav,h2,.btn,.card:not(.print){display:none}}
 </style>
 </head>
 <body>
