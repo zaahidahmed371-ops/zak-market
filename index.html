@@ -87,6 +87,9 @@ body{padding-bottom:100px}
 .pop{position:fixed;font-size:2rem;z-index:9;pointer-events:none;animation:pop .9s ease-out forwards}
 @keyframes pop{to{transform:translate(var(--x),var(--y)) rotate(200deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.tick p{padding-left:12px;white-space:normal}}
+#cats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 8px;overflow:visible}
+#cats button{min-width:0}
+#cats b{width:64px;height:64px}
 </style>
 </head>
 <body>
@@ -117,13 +120,16 @@ body{padding-bottom:100px}
 const URL_="https://ykgyqtrrdcczvqpoemyu.supabase.co", KEY="sb_publishable_Hu8M0uFAcDNPoCASgCTUnQ_meBrIeRP";
 const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
-const look={All:["🛍️","#f5c928"],Food:["🧁","#f4585a"],Fashion:["👕","#f7a531"],Home:["🏠","#2a9d5c"],Beauty:["🧴","#c65bd1"],Electronics:["🎧","#333"]};
+const look={All:["🛍️","#f5c928"],Food:["🧁","#f4585a"],Fashion:["👕","#f7a531"],Home:["🏠","#2a9d5c"],Beauty:["🧴","#c65bd1"],Electronics:["🎧","#333"],Health:["💊","#1aa6b7"],Kids:["🧸","#ff8fab"],Crafts:["🎨","#7b5cd6"],Sport:["⚽","#3a7bd5"],Books:["📚","#8d6e63"],Pets:["🐾","#6a994e"]};
 let products=[], cat="All", who="", where="", how="";
 const bag=[], box=$("box");
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+who=get("zm_me",{}).name||""; where=get("zm_addr",[])[0]||"";
 const pic=x=>`<span class="pic">${x.image_url?`<img src="${esc(x.image_url)}" alt="${esc(x.name)}">`:"🛍️"}</span>`;
 function show(){
   const q=$("search").value.toLowerCase();
-  $("cats").innerHTML=["All",...new Set(products.map(x=>x.category))].map(c=>{const l=look[c]||look.All;return `<button class="${c===cat?"on":""}" data-c="${esc(c)}"><b style="background:${l[1]}">${l[0]}</b>${esc(c)}</button>`}).join("");
+  $("cats").innerHTML=[...new Set([...Object.keys(look),...products.map(x=>x.category)])].map(c=>{const l=look[c]||look.All;return `<button class="${c===cat?"on":""}" data-c="${esc(c)}"><b style="background:${l[1]}">${l[0]}</b>${esc(c)}</button>`}).join("");
   $("shop").innerHTML=products.filter(x=>(cat==="All"||x.category===cat)&&(x.name+" "+x.seller_name).toLowerCase().includes(q)).map(x=>`<button class="item" data-id="${x.id}">${pic(x)}<span>${esc(x.name)}</span><span class="by">${esc(x.seller_name)}</span><span class="cost">R ${x.price}</span>${x.stock>0?"":`<span class="sold">Out of stock</span>`}</button>`).join("")||"<p>No products found.</p>";
 }
 function open_(html){box.innerHTML=`<button data-a="close">← Back</button>`+html;if(!box.open)box.showModal()}
@@ -147,8 +153,12 @@ function send(){
   const items=bag.map(x=>`${x.name} (${x.seller_name}) - R${x.price}`).join("\n");
   const place=how==="deliver"?where.trim():"COLLECT";
   const line=how==="deliver"?"Delivery: R80 (up to 7 days)":"I will collect from each shop. Please send me the address.";
+  const ref="ZM"+Date.now().toString().slice(-8);
+  set("zm_orders",[{ref,date:Date.now(),items:bag.map(x=>({name:x.name,seller:x.seller_name,price:Number(x.price)})),fee:fee(),total:total()},...get("zm_orders",[])].slice(0,50));
+  set("zm_me",{name:who.trim()});
+  if(how==="deliver") set("zm_addr",[...new Set([place,...get("zm_addr",[])])]);
   fetch(URL_+"/rest/v1/market_orders",{method:"POST",keepalive:true,headers:{apikey:KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({customer_name:who.trim().slice(0,100),address:place.slice(0,300),items:items.slice(0,2000),total:total(),item_ids:bag.map(x=>x.id)})}).catch(()=>{});
-  location.href="https://wa.me/27768418018?text="+encodeURIComponent(`Hi ZAK, I'd like to order:\n${items}\n${line}\nTotal: R${total()}\nName: ${who}`+(how==="deliver"?`\nAddress: ${place}`:""));
+  location.href="https://wa.me/27768418018?text="+encodeURIComponent(`Hi ZAK, I'd like to order:\n${items}\n${line}\nTotal: R${total()}\nName: ${who}\nRef: ${ref}`+(how==="deliver"?`\nAddress: ${place}`:""));
 }
 function party(){
   for(let i=0;i<14;i++){
