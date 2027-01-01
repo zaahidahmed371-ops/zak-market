@@ -202,48 +202,50 @@ supabase.createClient(URL_,KEY).from("market_products").select("*").eq("active",
   products=data; show();
 });
 </script>
--- Ask ZAK, step 1: where customer requests are saved
+<!-- Ask ZAK box: start -->
+<style>
+  #askZak{box-sizing:border-box;max-width:560px;margin:24px auto 110px;padding:20px;background:#fff;color:#111;border-top:6px solid #ffd100;border-radius:12px}
+  #askZak *{box-sizing:border-box}
+  #askZak h2{margin:0 0 6px;font-size:1.35rem;color:#111}
+  #askZak p{margin:0 0 12px;line-height:1.4;color:#333}
+  #askZak input{width:100%;padding:13px;font-size:16px;border:2px solid #111;border-radius:8px;background:#fff;color:#111}
+  #askZak button{width:100%;margin-top:10px;padding:13px;font-size:16px;font-weight:700;border:0;border-radius:8px;background:#ffd100;color:#111}
+  #askZak #askZakMsg{margin:10px 0 0;font-weight:600}
+</style>
 
-create table public.market_requests (
-  id uuid primary key default gen_random_uuid(),
-  item text not null check (char_length(btrim(item)) between 3 and 80),
-  votes int not null default 1,
-  approved boolean not null default false,
-  created_at timestamptz not null default now()
-);
+<section id="askZak">
+  <h2>Can’t find it? Ask ZAK</h2>
+  <p>Tell us what you’d like to buy and we’ll look for a seller.</p>
+  <input id="askZakItem" maxlength="80" placeholder="e.g. school shoes, size 4" aria-label="What are you looking for?">
+  <button type="button" id="askZakBtn">Send request</button>
+  <p id="askZakMsg" aria-live="polite"></p>
+</section>
 
-alter table public.market_requests enable row level security;
+<script>
+document.getElementById('askZakBtn').addEventListener('click', async function () {
+  const btn = this;
+  const input = document.getElementById('askZakItem');
+  const msg = document.getElementById('askZakMsg');
+  const item = input.value.trim();
 
-grant select, insert on public.market_requests to anon, authenticated;
-grant update, delete on public.market_requests to authenticated;
+  if (item.length < 3) { msg.textContent = 'Type at least 3 letters.'; return; }
+  if (typeof db === 'undefined') { msg.textContent = 'Not connected yet (db not found).'; return; }
 
--- Anyone can ask, but it starts hidden
-create policy "anyone can ask" on public.market_requests
-  for insert to anon, authenticated
-  with check (approved = false and votes = 1);
-
--- The public only sees approved requests
-create policy "see approved requests" on public.market_requests
-  for select to anon, authenticated
-  using (approved);
-
--- You (admin) can see, approve and delete everything
-create policy "admin manages requests" on public.market_requests
-  for all to authenticated
-  using (public.is_zak_admin())
-  with check (public.is_zak_admin());
-
--- The "I want this too" button
-create function public.vote_market_request(request_id uuid)
-returns void
-language sql
-security definer
-set search_path = ''
-as $$
-  update public.market_requests
-  set votes = votes + 1
-  where id = request_id and approved;
-$$;
+  btn.disabled = true;
+  msg.textContent = 'Sending…';
+  try {
+    const { error } = await db.from('market_requests').insert({ item: item });
+    if (error) throw error;
+    input.value = '';
+    msg.textContent = 'Got it. We’ll look for a seller.';
+  } catch (e) {
+    console.error(e);
+    msg.textContent = 'Not sent. Please try again.';
+  }
+  btn.disabled = false;
+});
+</script>
+<!-- Ask ZAK box: end -->
 
 </body>
 </html>
