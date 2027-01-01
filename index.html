@@ -202,5 +202,50 @@ supabase.createClient(URL_,KEY).from("market_products").select("*").eq("active",
   products=data; show();
 });
 </script>
+-- Ask ZAK, step 1: where customer requests are saved
+
+create table public.market_requests (
+  id uuid primary key default gen_random_uuid(),
+  item text not null check (char_length(btrim(item)) between 3 and 80),
+  votes int not null default 1,
+  approved boolean not null default false,
+  created_at timestamptz not null default now()
+);
+
+alter table public.market_requests enable row level security;
+
+grant select, insert on public.market_requests to anon, authenticated;
+grant update, delete on public.market_requests to authenticated;
+
+-- Anyone can ask, but it starts hidden
+create policy "anyone can ask" on public.market_requests
+  for insert to anon, authenticated
+  with check (approved = false and votes = 1);
+
+-- The public only sees approved requests
+create policy "see approved requests" on public.market_requests
+  for select to anon, authenticated
+  using (approved);
+
+-- You (admin) can see, approve and delete everything
+create policy "admin manages requests" on public.market_requests
+  for all to authenticated
+  using (public.is_zak_admin())
+  with check (public.is_zak_admin());
+
+-- The "I want this too" button
+create function public.vote_market_request(request_id uuid)
+returns void
+language sql
+security definer
+set search_path = ''
+as $$
+  update public.market_requests
+  set votes = votes + 1
+  where id = request_id and approved;
+$$;
+
+grant execute on function public.vote_market_request(uuid) to anon, authenticated;
+
 </body>
 </html>
