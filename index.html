@@ -229,7 +229,7 @@ document.getElementById('askZakBtn').addEventListener('click', async function ()
   const item = input.value.trim();
 
   if (item.length < 3) { msg.textContent = 'Type at least 3 letters.'; return; }
-  if (typeof db === 'undefined') { msg.textContent = 'Not connected yet (db not found).'; return; }
+  const db = supabase.createClient(URL_, KEY);
 
   btn.disabled = true;
   msg.textContent = 'Sending…';
